@@ -1,0 +1,2527 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ForgeConvert Studio</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1d1d1f;
+      --muted: #6e6e73;
+      --line: #d2d2d7;
+      --paper: #f5f5f7;
+      --panel: #ffffff;
+      --red: #ff3b30;
+      --green: #34c759;
+      --blue: #0071e3;
+      --blue-press: #0077ed;
+      --cyan: #5ac8fa;
+      --violet: #af52de;
+      --md-primary: #006c4d;
+      --md-on-primary: #ffffff;
+      --md-primary-container: #89f8c7;
+      --md-on-primary-container: #002115;
+      --md-secondary-container: #d8e7df;
+      --md-tertiary-container: #c9e6ff;
+      --md-surface: #fbfdf8;
+      --md-surface-container-low: #f2f5ef;
+      --md-surface-container: #ecefe9;
+      --md-surface-container-high: #e6e9e3;
+      --md-outline: #727970;
+      --md-state: rgba(0, 108, 77, .12);
+      --shadow: 0 18px 55px rgba(0, 0, 0, .08);
+      --soft-shadow: 0 8px 28px rgba(0, 0, 0, .06);
+      --material-1: 0 1px 2px rgba(0, 0, 0, .12), 0 1px 3px rgba(0, 0, 0, .08);
+      --material-2: 0 4px 10px rgba(0, 0, 0, .12), 0 2px 5px rgba(0, 0, 0, .08);
+      --material-3: 0 12px 28px rgba(0, 0, 0, .16), 0 4px 9px rgba(0, 0, 0, .08);
+    }
+
+    body[data-theme="ocean"] {
+      --md-primary: #006a6a;
+      --md-primary-container: #74f7f7;
+      --md-on-primary-container: #002020;
+      --md-secondary-container: #cce8e7;
+      --md-tertiary-container: #d2e4ff;
+      --md-state: rgba(0, 106, 106, .12);
+      --blue: #006a6a;
+      --blue-press: #007f7f;
+    }
+
+    body[data-theme="violet"] {
+      --md-primary: #7251a5;
+      --md-primary-container: #ebddff;
+      --md-on-primary-container: #260059;
+      --md-secondary-container: #e9ddf7;
+      --md-tertiary-container: #ffd8e6;
+      --md-state: rgba(114, 81, 165, .12);
+      --blue: #7251a5;
+      --blue-press: #815eb7;
+    }
+
+    body[data-theme="sunset"] {
+      --md-primary: #9a4520;
+      --md-primary-container: #ffdbcc;
+      --md-on-primary-container: #351000;
+      --md-secondary-container: #ffdccf;
+      --md-tertiary-container: #f1e1a6;
+      --md-state: rgba(154, 69, 32, .12);
+      --blue: #9a4520;
+      --blue-press: #ad5128;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        linear-gradient(180deg, var(--md-surface), var(--paper) 42%, var(--md-surface-container-low));
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      inset: auto;
+      z-index: -1;
+      pointer-events: none;
+      border-radius: 999px;
+      filter: blur(.2px);
+    }
+
+    body::before {
+      width: 38vw;
+      height: 38vw;
+      min-width: 360px;
+      min-height: 360px;
+      right: -10vw;
+      top: -12vw;
+      background:
+        radial-gradient(circle at 28% 24%, rgba(255, 255, 255, .94), rgba(255, 255, 255, .28) 18%, transparent 30%),
+        radial-gradient(circle at 72% 76%, color-mix(in srgb, var(--md-primary-container) 42%, transparent), transparent 36%),
+        linear-gradient(145deg, rgba(255, 255, 255, .52), color-mix(in srgb, var(--md-primary-container) 26%, transparent));
+      box-shadow:
+        inset 22px 28px 58px rgba(255, 255, 255, .72),
+        inset -28px -36px 68px rgba(0, 113, 227, .12),
+        0 32px 88px rgba(90, 200, 250, .18);
+    }
+
+    body::after {
+      width: 26vw;
+      height: 26vw;
+      min-width: 260px;
+      min-height: 260px;
+      left: 44vw;
+      bottom: -11vw;
+      background:
+        radial-gradient(circle at 30% 22%, rgba(255, 255, 255, .88), rgba(255, 255, 255, .2) 18%, transparent 31%),
+        linear-gradient(145deg, rgba(255, 255, 255, .34), rgba(175, 82, 222, .12), rgba(90, 200, 250, .18));
+      box-shadow:
+        inset 18px 22px 46px rgba(255, 255, 255, .68),
+        inset -22px -30px 58px rgba(175, 82, 222, .1),
+        0 28px 80px rgba(175, 82, 222, .12);
+    }
+
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+
+    .app {
+      display: grid;
+      grid-template-columns: 264px minmax(0, 1fr);
+      min-height: 100vh;
+      position: relative;
+      isolation: isolate;
+    }
+
+    .app::before,
+    .app::after {
+      content: "";
+      position: fixed;
+      pointer-events: none;
+      z-index: -1;
+      border-radius: 999px;
+      background:
+        radial-gradient(circle at 32% 28%, rgba(255, 255, 255, .92), rgba(255, 255, 255, .3) 17%, transparent 30%),
+        linear-gradient(145deg, rgba(255, 255, 255, .45), color-mix(in srgb, var(--md-primary-container) 22%, transparent));
+      box-shadow:
+        inset 12px 16px 34px rgba(255, 255, 255, .64),
+        inset -16px -20px 42px rgba(0, 113, 227, .08),
+        0 18px 48px rgba(0, 113, 227, .08);
+    }
+
+    .app::before {
+      width: 126px;
+      height: 126px;
+      right: 33vw;
+      top: 120px;
+    }
+
+    .app::after {
+      width: 78px;
+      height: 78px;
+      right: 9vw;
+      top: 420px;
+    }
+
+    aside {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 26px 18px;
+      background: color-mix(in srgb, var(--md-surface-container) 78%, transparent);
+      border-right: 1px solid rgba(0, 0, 0, .08);
+      backdrop-filter: blur(22px) saturate(180%);
+      box-shadow: var(--material-1);
+    }
+
+    .brand {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 34px;
+      padding: 0 6px;
+    }
+
+    .mark {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 14px;
+      color: white;
+      font-size: 13px;
+      font-weight: 700;
+      background: linear-gradient(145deg, var(--md-primary), color-mix(in srgb, var(--md-primary) 68%, #111));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), 0 12px 24px rgba(0, 0, 0, .12);
+    }
+
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-size: 17px; font-weight: 700; letter-spacing: 0; }
+    .tagline { color: var(--muted); font-size: 12px; margin-top: 2px; }
+
+    nav {
+      display: grid;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      min-height: 48px;
+      padding: 0 16px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      color: var(--muted);
+      background: transparent;
+      text-align: left;
+      font-size: 14px;
+      font-weight: 600;
+      position: relative;
+      overflow: hidden;
+      transition: background .18s ease, color .18s ease, box-shadow .18s ease;
+    }
+
+    .nav-btn.active, .nav-btn:hover {
+      color: var(--md-on-primary-container);
+      background: var(--md-primary-container);
+      box-shadow: var(--material-1);
+    }
+
+    .nav-btn::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--md-state);
+      opacity: 0;
+      transition: opacity .18s ease;
+    }
+
+    .nav-btn:active::after { opacity: 1; }
+
+    .theme-dock {
+      display: grid;
+      gap: 10px;
+      margin-top: 28px;
+      padding: 14px;
+      border-radius: 28px;
+      background: color-mix(in srgb, var(--md-surface-container-high) 76%, transparent);
+      box-shadow: var(--material-1);
+    }
+
+    .theme-dock span {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .theme-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .theme-dot {
+      width: 34px;
+      height: 34px;
+      border: 2px solid rgba(255, 255, 255, .9);
+      border-radius: 999px;
+      box-shadow: var(--material-1);
+      background: var(--dot);
+    }
+
+    .theme-dot.active {
+      outline: 3px solid var(--md-primary-container);
+      outline-offset: 2px;
+    }
+
+    .clock-card {
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: 30px;
+      color: var(--md-on-primary-container);
+      background:
+        radial-gradient(circle at 18% 14%, rgba(255, 255, 255, .72), transparent 24%),
+        linear-gradient(145deg, var(--md-primary-container), color-mix(in srgb, var(--md-tertiary-container) 72%, #fff));
+      box-shadow: var(--material-2);
+    }
+
+    .clock-time {
+      font-size: 38px;
+      line-height: .95;
+      font-weight: 750;
+      letter-spacing: -0.03em;
+    }
+
+    .clock-day {
+      margin-top: 10px;
+      font-size: 14px;
+      font-weight: 750;
+    }
+
+    .clock-date {
+      margin-top: 3px;
+      color: color-mix(in srgb, var(--md-on-primary-container) 72%, transparent);
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    .status {
+      margin-top: 30px;
+      padding: 13px 14px;
+      border: 1px solid rgba(0, 0, 0, .07);
+      border-radius: 24px;
+      background: color-mix(in srgb, var(--md-surface-container) 82%, transparent);
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+      box-shadow: var(--material-1);
+    }
+
+    main {
+      padding: 44px clamp(22px, 5vw, 72px);
+      display: grid;
+      gap: 34px;
+      align-content: start;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .title h2 {
+      max-width: 820px;
+      font-size: clamp(42px, 6.4vw, 86px);
+      line-height: .96;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .title p {
+      color: var(--muted);
+      margin-top: 18px;
+      max-width: 690px;
+      font-size: clamp(17px, 2vw, 22px);
+      line-height: 1.35;
+      font-weight: 500;
+    }
+
+    .health {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      justify-content: flex-end;
+      min-width: 260px;
+    }
+
+    .pill {
+      border: 1px solid rgba(0, 0, 0, .08);
+      border-radius: 999px;
+      padding: 7px 11px;
+      background: color-mix(in srgb, var(--md-secondary-container) 70%, #fff);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .pill.ok { color: var(--md-primary); border-color: color-mix(in srgb, var(--md-primary) 24%, transparent); }
+    .pill.miss { color: #d70015; border-color: rgba(255, 59, 48, .28); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(360px, 1.1fr) minmax(300px, .72fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .panel {
+      background: color-mix(in srgb, var(--md-surface) 80%, transparent);
+      border: 1px solid rgba(0, 0, 0, .07);
+      border-radius: 32px;
+      box-shadow: var(--material-2);
+      overflow: hidden;
+      backdrop-filter: blur(24px) saturate(180%);
+      position: relative;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+
+    .panel::before {
+      content: "";
+      position: absolute;
+      inset: 1px;
+      pointer-events: none;
+      border-radius: 31px;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(255, 255, 255, .78), transparent 24%),
+        linear-gradient(180deg, rgba(255, 255, 255, .45), transparent 34%);
+      opacity: .85;
+    }
+
+    .panel:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--material-3);
+    }
+
+    .panel-head {
+      padding: 26px 28px 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .panel-head h3 { font-size: 24px; font-weight: 700; letter-spacing: -0.01em; }
+    .panel-head p { color: var(--muted); font-size: 15px; line-height: 1.42; margin-top: 7px; }
+
+    form {
+      display: grid;
+      gap: 16px;
+      padding: 24px 28px 28px;
+      position: relative;
+      z-index: 1;
+    }
+
+    label {
+      display: grid;
+      gap: 7px;
+      font-weight: 600;
+      font-size: 13px;
+      color: #3a3a3c;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid rgba(0, 0, 0, .1);
+      border-radius: 18px;
+      background: color-mix(in srgb, var(--md-surface-container-low) 72%, #fff);
+      color: var(--ink);
+      padding: 12px 13px;
+      outline: none;
+      box-shadow: inset 0 1px 1px rgba(0, 0, 0, .02);
+      transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: color-mix(in srgb, var(--md-primary) 58%, transparent);
+      background: #fff;
+      box-shadow: 0 0 0 5px var(--md-state);
+    }
+
+    .drop {
+      display: grid;
+      place-items: center;
+      min-height: 190px;
+      border: 1.5px dashed rgba(0, 0, 0, .18);
+      border-radius: 30px;
+      background:
+        radial-gradient(circle at 18% 15%, rgba(255, 255, 255, .95), transparent 18%),
+        linear-gradient(145deg, rgba(255, 255, 255, .98), color-mix(in srgb, var(--md-primary-container) 20%, #fff));
+      text-align: center;
+      padding: 28px;
+      transition: border-color .18s ease, background .18s ease, transform .18s ease;
+      box-shadow: var(--material-1);
+    }
+
+    .drop:hover {
+      border-color: color-mix(in srgb, var(--md-primary) 44%, transparent);
+      background: #fff;
+      transform: translateY(-1px);
+    }
+
+    .drop strong { display: block; color: var(--ink); font-size: 19px; margin-bottom: 7px; }
+    .drop span { color: var(--muted); font-size: 14px; line-height: 1.45; }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .row.three { grid-template-columns: repeat(3, 1fr); }
+    .row.four { grid-template-columns: repeat(4, 1fr); }
+    .hint {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+      font-weight: 500;
+    }
+
+    .toggle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 12px;
+      border: 1px solid rgba(0, 0, 0, .1);
+      border-radius: 18px;
+      background: color-mix(in srgb, var(--md-secondary-container) 48%, #fff);
+      box-shadow: var(--material-1);
+    }
+
+    .toggle input { width: auto; }
+
+    .preview-tools {
+      display: flex;
+      gap: 10px;
+      align-items: end;
+      flex-wrap: wrap;
+      padding: 0 28px 28px;
+    }
+
+    .preview-tools label { width: 120px; }
+
+    .pdf-preview {
+      position: relative;
+      display: none;
+      margin: 0 28px 28px;
+      max-width: 760px;
+      border: 1px solid rgba(0, 0, 0, .08);
+      border-radius: 28px;
+      overflow: auto;
+      background: #e8e8ed;
+      box-shadow: var(--material-2);
+    }
+
+    .pdf-preview img {
+      display: block;
+      width: 100%;
+      height: auto;
+      user-select: none;
+    }
+
+    .selection-box {
+      position: absolute;
+      display: none;
+      border: 2px solid var(--md-primary);
+      background: var(--md-state);
+      pointer-events: none;
+      box-shadow: 0 0 0 9999px rgba(0, 113, 227, .045);
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .primary, .secondary {
+      min-height: 48px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      padding: 0 20px;
+      font-weight: 700;
+      position: relative;
+      overflow: hidden;
+      transition: transform .16s ease, background .16s ease, box-shadow .16s ease;
+    }
+
+    .primary::after,
+    .secondary::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(255, 255, 255, .45), transparent 42%);
+      opacity: 0;
+      transform: scale(.55);
+      transition: opacity .22s ease, transform .22s ease;
+    }
+
+    .primary:active::after,
+    .secondary:active::after {
+      opacity: 1;
+      transform: scale(1.35);
+    }
+
+    .primary {
+      color: #fff;
+      background: var(--md-primary);
+      box-shadow: var(--material-2), 0 10px 20px color-mix(in srgb, var(--md-primary) 24%, transparent);
+    }
+
+    .primary:hover { background: color-mix(in srgb, var(--md-primary) 86%, #fff); transform: translateY(-1px); }
+
+    .secondary {
+      color: var(--md-primary);
+      background: color-mix(in srgb, var(--md-primary-container) 42%, #fff);
+      border-color: rgba(0, 0, 0, .1);
+      box-shadow: var(--material-1);
+    }
+
+    .secondary:hover { transform: translateY(-1px); box-shadow: var(--soft-shadow); }
+
+    .hidden { display: none; }
+
+    .log {
+      min-height: 310px;
+      max-height: 540px;
+      overflow: auto;
+      padding: 24px 28px 28px;
+      display: grid;
+      gap: 12px;
+      align-content: start;
+    }
+
+    .job {
+      border: 1px solid rgba(0, 0, 0, .08);
+      border-radius: 24px;
+      background: color-mix(in srgb, var(--md-surface-container-low) 78%, #fff);
+      padding: 14px;
+      display: grid;
+      gap: 7px;
+      box-shadow: var(--material-1);
+    }
+
+    .job.error { border-color: rgba(255, 59, 48, .35); }
+    .job-title { display: flex; justify-content: space-between; gap: 10px; font-weight: 700; }
+    .job small, .job p { color: var(--muted); line-height: 1.45; }
+    .download { color: var(--md-primary); font-weight: 700; text-decoration: none; }
+
+    .job-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .preview-link {
+      border: 0;
+      padding: 0;
+      color: var(--md-primary);
+      background: transparent;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .preview-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      display: none;
+      padding: 28px;
+      background: rgba(29, 29, 31, .44);
+      backdrop-filter: blur(18px);
+    }
+
+    .preview-modal.open {
+      display: grid;
+      place-items: center;
+    }
+
+    .preview-shell {
+      width: min(1120px, 96vw);
+      height: min(820px, 92vh);
+      display: grid;
+      grid-template-rows: auto 1fr;
+      overflow: hidden;
+      border-radius: 32px;
+      background: color-mix(in srgb, var(--md-surface) 92%, #fff);
+      box-shadow: var(--material-3);
+    }
+
+    .preview-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 18px 16px 22px;
+      border-bottom: 1px solid rgba(0, 0, 0, .08);
+    }
+
+    .preview-title {
+      min-width: 0;
+      overflow: hidden;
+      color: var(--ink);
+      font-weight: 750;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .preview-close {
+      min-width: 44px;
+      min-height: 44px;
+      border: 0;
+      border-radius: 999px;
+      color: var(--md-primary);
+      background: var(--md-primary-container);
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .preview-body {
+      min-height: 0;
+      background: #f0f2f4;
+    }
+
+    .preview-body iframe,
+    .preview-body img {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .preview-body img {
+      object-fit: contain;
+      padding: 18px;
+    }
+
+    .chat-panel {
+      margin-top: 24px;
+    }
+
+    .chat-status {
+      margin: 16px 28px 0;
+      padding: 12px 14px;
+      border-radius: 20px;
+      color: var(--md-on-primary-container);
+      background: var(--md-primary-container);
+      font-size: 13px;
+      font-weight: 650;
+      box-shadow: var(--material-1);
+      overflow-wrap: anywhere;
+    }
+
+    .chat-log {
+      min-height: 230px;
+      max-height: 360px;
+      overflow: auto;
+      display: grid;
+      gap: 10px;
+      padding: 18px 28px;
+      align-content: start;
+    }
+
+    .chat-msg {
+      max-width: 92%;
+      padding: 12px 14px;
+      border-radius: 22px;
+      font-size: 14px;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      box-shadow: var(--material-1);
+    }
+
+    .chat-msg.user {
+      justify-self: end;
+      color: var(--md-on-primary);
+      background: var(--md-primary);
+      border-bottom-right-radius: 8px;
+    }
+
+    .chat-msg.bot {
+      justify-self: start;
+      color: var(--ink);
+      background: color-mix(in srgb, var(--md-surface-container-low) 78%, #fff);
+      border-bottom-left-radius: 8px;
+    }
+
+    .chat-form {
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      padding-top: 0;
+    }
+
+    .chat-form input {
+      min-height: 48px;
+    }
+
+    .editor-shell {
+      display: grid;
+      grid-template-columns: minmax(360px, 1.05fr) minmax(320px, .95fr);
+      gap: 18px;
+      padding: 24px 28px 28px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .editor-stage,
+    .editor-controls {
+      display: grid;
+      gap: 14px;
+      align-content: start;
+    }
+
+    .editor-stage .preview-tools,
+    .editor-stage .pdf-preview {
+      margin-left: 0;
+      margin-right: 0;
+      padding-left: 0;
+      padding-right: 0;
+    }
+
+    .editor-toolbar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tool-chip {
+      min-height: 40px;
+      border: 0;
+      border-radius: 999px;
+      padding: 0 14px;
+      color: var(--md-primary);
+      background: color-mix(in srgb, var(--md-primary-container) 38%, #fff);
+      font-weight: 750;
+      box-shadow: var(--material-1);
+    }
+
+    .tool-chip.active {
+      color: var(--md-on-primary);
+      background: var(--md-primary);
+    }
+
+    .editor-group {
+      display: none;
+      gap: 14px;
+      padding: 16px;
+      border-radius: 26px;
+      background: color-mix(in srgb, var(--md-surface-container-low) 82%, #fff);
+      box-shadow: var(--material-1);
+    }
+
+    .editor-group.active { display: grid; }
+
+    .editor-actions {
+      position: sticky;
+      bottom: 16px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      padding: 12px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--md-surface) 86%, transparent);
+      box-shadow: var(--material-2);
+      backdrop-filter: blur(18px);
+    }
+
+    .editor-actions .primary { flex: 1; }
+
+    .editor-note {
+      padding: 12px 14px;
+      border-radius: 20px;
+      color: var(--muted);
+      background: color-mix(in srgb, var(--md-tertiary-container) 34%, #fff);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .acrobat-editor { min-height: 720px; background: #f3f4f7; color: #25262a; border: 1px solid rgba(31,35,48,.16); border-radius: 20px; overflow: hidden; box-shadow: 0 28px 70px rgba(31,35,48,.16); }
+    body.editor-focus-active { overflow: hidden; }
+    .acrobat-editor.editor-focus-mode { position: fixed; inset: 0; z-index: 10000; width: 100vw; height: 100vh; height: 100dvh; min-height: 0; display: flex; flex-direction: column; border: 0; border-radius: 0; box-shadow: none; }
+    .editor-focus-mode .acrobat-topbar, .editor-focus-mode .acrobat-tools, .editor-focus-mode .editor-tool-menu { flex: 0 0 auto; }
+    .editor-focus-mode .acrobat-body { flex: 1 1 auto; min-height: 0; }
+    .editor-focus-mode .page-rail, .editor-focus-mode .property-panel, .editor-focus-mode .document-stage { min-height: 0; overflow-y: auto; }
+    .editor-focus-mode .page-list { max-height: calc(100vh - 230px); max-height: calc(100dvh - 230px); }
+    .editor-focus-mode .page-canvas-shell { width: min(100%,920px); }
+    .focus-exit-button { padding: 9px 11px; border: 1px solid #d5d7de; border-radius: 9px; background: #2e3036; color: #fff; font-weight: 750; cursor: pointer; white-space: nowrap; }
+    .focus-exit-button kbd { margin-left: 5px; padding: 2px 5px; border: 1px solid rgba(255,255,255,.35); border-radius: 4px; color: #fff; background: rgba(255,255,255,.1); font: inherit; font-size: .68rem; }
+    .acrobat-topbar { min-height: 70px; padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; gap: 16px; background: #fff; border-bottom: 1px solid #dedfe4; }
+    .document-identity, .document-actions, .acrobat-tools, .rail-title, .rail-actions { display: flex; align-items: center; gap: 10px; }
+    .document-identity > div:nth-child(2) { display: grid; gap: 2px; }
+    .document-identity span { color: #6c6e76; font-size: .78rem; }
+    .acrobat-mark { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 11px; background: #e9312b; color: white; font: 800 1.15rem/1 Georgia,serif; box-shadow: 0 7px 18px rgba(233,49,43,.24); }
+    .acrobat-tools { padding: 9px 16px; background: #fff; border-bottom: 1px solid #dedfe4; overflow-x: auto; }
+    .acrobat-tool { min-width: 98px; padding: 8px 12px; display: flex; align-items: center; gap: 8px; border: 0; border-radius: 9px; color: #3e4047; background: transparent; font-weight: 700; cursor: pointer; }
+    .acrobat-tool span { min-width: 25px; height: 25px; padding: 0 4px; display: grid; place-items: center; border-radius: 7px; background: #f0f1f4; font-size: .72rem; }
+    .acrobat-tool.active { color: #c51d18; background: #fff0ef; }
+    .acrobat-tool.active span { color: white; background: #e9312b; }
+    .tool-menu-toggle { margin-left: auto; padding: 8px 11px; border: 1px solid #d8dae0; border-radius: 8px; color: #595b63; background: #fff; font-size: .76rem; font-weight: 750; cursor: pointer; white-space: nowrap; }
+    .editor-tool-menu { padding: 14px 16px 16px; display: grid; grid-template-columns: repeat(auto-fit,minmax(190px,1fr)); gap: 10px; background: #f8f8fa; border-bottom: 1px solid #d9dbe1; }
+    .editor-tool-menu.collapsed { display: none; }
+    .tool-menu-group { min-width: 0; padding: 12px; border: 1px solid #dedfe4; border-radius: 12px; background: #fff; box-shadow: 0 3px 10px rgba(35,37,44,.045); }
+    .tool-menu-heading { min-height: 38px; display: flex; align-items: center; gap: 9px; margin-bottom: 10px; }
+    .tool-menu-heading > div { min-width: 0; display: grid; gap: 1px; }
+    .tool-menu-heading strong { color: #303138; font-size: .82rem; }
+    .tool-menu-heading small { color: #7a7c84; font-size: .68rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .menu-icon { min-width: 30px; height: 30px; padding: 0 4px; display: grid; place-items: center; border-radius: 8px; color: white; background: #e9312b; font-weight: 850; font-size: .7rem; }
+    .image-icon { background: #2768c7; }
+    .ocr-icon { background: #6750a4; }
+    .page-icon { background: #2d7551; }
+    .link-icon { background: #a84616; }
+    .tool-menu-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .tool-menu-actions button { min-height: 34px; padding: 6px 7px; border: 1px solid #e0e1e6; border-radius: 7px; background: #f8f9fb; color: #4b4d55; font-size: .69rem; line-height: 1.15; text-align: left; cursor: pointer; }
+    .tool-menu-actions button:hover { border-color: #e9312b; color: #b31f1a; background: #fff3f2; }
+    .acrobat-body { min-height: 640px; display: grid; grid-template-columns: 150px minmax(380px,1fr) 275px; }
+    .page-rail, .property-panel { background: #fff; }
+    .page-rail { border-right: 1px solid #dedfe4; padding: 14px 10px; }
+    .property-panel { border-left: 1px solid #dedfe4; overflow-y: auto; }
+    .rail-title { justify-content: space-between; font-weight: 800; padding: 0 4px 10px; }
+    .rail-title button, .rail-actions button { border: 1px solid #d5d7de; background: #fff; border-radius: 7px; min-width: 30px; min-height: 30px; cursor: pointer; }
+    .page-list { display: grid; gap: 9px; max-height: 540px; overflow-y: auto; padding: 2px; }
+    .page-thumb { display: grid; gap: 5px; padding: 7px; border: 2px solid transparent; border-radius: 9px; background: #f4f5f7; cursor: pointer; }
+    .page-thumb.active { border-color: #e9312b; background: #fff4f3; }
+    .page-thumb-preview { min-height: 88px; display: grid; place-items: center; border: 1px solid #d9dbe1; background: white; color: #7b7d85; font-weight: 800; overflow: hidden; }
+    .page-thumb-preview img { display: block; width: 100%; height: 88px; object-fit: contain; }
+    .page-thumb small { text-align: center; color: #686a72; }
+    .rail-actions { margin-top: 10px; justify-content: center; }
+    .document-stage { position: relative; min-width: 0; padding: 26px; display: grid; place-items: center; background-color: #e8e9ed; background-image: radial-gradient(#d2d4da 1px,transparent 1px); background-size: 18px 18px; overflow: auto; }
+    .editor-empty { max-width: 480px; text-align: center; color: #555861; }
+    .editor-empty h3 { margin: 14px 0 8px; color: #26272b; font-size: 1.5rem; }
+    .editor-empty p { line-height: 1.65; margin: 0 0 20px; }
+    .empty-file-icon { width: 76px; height: 92px; margin: auto; display: grid; place-items: center; border-radius: 10px 20px 10px 10px; background: white; color: #e9312b; font-weight: 900; box-shadow: 0 16px 35px rgba(35,37,44,.16); }
+    .page-canvas-shell { width: min(100%,820px); }
+    .page-canvas { position: relative; margin: auto; width: 100%; background: white; box-shadow: 0 16px 45px rgba(35,37,44,.22); user-select: none; }
+    .page-canvas > img { display: block; width: 100%; height: 100%; pointer-events: none; }
+    .object-layer, .editor-draw-box { position: absolute; inset: 0; }
+    .editor-draw-box { display: none; border: 2px dashed #e9312b; background: rgba(233,49,43,.1); pointer-events: none; }
+    .pdf-object { position: absolute; box-sizing: border-box; outline: 1px solid transparent; cursor: pointer; overflow: visible; }
+    .pdf-object:hover { outline-color: rgba(47,111,224,.55); }
+    .pdf-object.selected { outline: 2px solid #2f6fe0; z-index: 8; }
+    .pdf-object.object-text { padding: 1px 2px; color: transparent; background: transparent; white-space: pre-wrap; line-height: 1.18; overflow: hidden; user-select: text; }
+    .pdf-object.object-text.selected,
+    .pdf-object.object-text[contenteditable="true"] { color: var(--object-text-color,#111); background: rgba(255,255,255,.97); box-shadow: 0 0 0 3px rgba(255,255,255,.97); }
+    .pdf-object.object-text[contenteditable="true"] { cursor: text; user-select: text; }
+    .pdf-object.object-image img { width: 100%; height: 100%; object-fit: fill; pointer-events: none; }
+    .pdf-object.object-link, .pdf-object.object-button, .pdf-object.object-video, .pdf-object.object-audio { display: grid; place-items: center; padding: 5px; border: 1px solid #356ccc; background: rgba(225,237,255,.88); color: #1a4c9d; font-weight: 800; font-size: 11px; text-align: center; }
+    .pdf-object.object-video, .pdf-object.object-audio { border-color: #b8322b; background: rgba(255,232,230,.9); color: #8e201b; }
+    .object-handle { position: absolute; right: -8px; bottom: -8px; width: 14px; height: 14px; border: 2px solid white; border-radius: 50%; background: #2f6fe0; box-shadow: 0 1px 4px rgba(0,0,0,.3); cursor: nwse-resize; display: none; }
+    .pdf-object.selected .object-handle { display: block; }
+    .stage-status { position: sticky; left: 12px; bottom: 10px; justify-self: start; padding: 6px 10px; border-radius: 999px; background: rgba(30,32,38,.85); color: white; font-size: .74rem; z-index: 20; }
+    .property-head { padding: 16px; border-bottom: 1px solid #e1e2e6; display: grid; gap: 3px; }
+    .property-head span { font-weight: 850; }
+    .property-head small { color: #7a7c84; }
+    .property-content, .layout-properties { padding: 16px; display: grid; gap: 12px; }
+    .property-content label, .layout-properties label { color: #53555d; font-size: .78rem; font-weight: 700; }
+    .property-content input, .property-content select, .property-content textarea, .layout-properties input { width: 100%; margin-top: 5px; padding: 9px 10px; border: 1px solid #d5d7de; border-radius: 8px; background: white; color: #25262a; }
+    .property-content textarea { min-height: 90px; resize: vertical; }
+    .property-content .property-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .property-content button { width: 100%; }
+    .layout-properties { border-top: 1px solid #e1e2e6; }
+    .layout-properties h4 { margin: 0; }
+    .capability-card { padding: 11px; border-radius: 9px; background: #f2f4f8; color: #5c5f68; font-size: .8rem; line-height: 1.5; }
+    .capability-card.ready { background: #edf8f1; color: #267345; }
+    .property-danger { color: #aa2925; border-color: #e7b6b3 !important; background: #fff4f3 !important; }
+
+    .tool-page { display: none; }
+    .tool-page.active { display: block; }
+
+    .celebration-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .fire-pop {
+      position: absolute;
+      font-size: var(--size);
+      line-height: 1;
+      animation: fireBurst var(--duration) cubic-bezier(.2, .8, .2, 1) forwards;
+      filter: drop-shadow(0 8px 14px rgba(255, 95, 31, .24));
+      transform: translate(-50%, -50%) scale(.6) rotate(var(--rotate));
+      will-change: transform, opacity;
+    }
+
+    @keyframes fireBurst {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(.35) rotate(var(--rotate));
+      }
+      12% { opacity: 1; }
+      100% {
+        opacity: 0;
+        transform: translate(
+          calc(-50% + var(--dx)),
+          calc(-50% + var(--dy))
+        ) scale(1.25) rotate(calc(var(--rotate) + 160deg));
+      }
+    }
+
+    @media (max-width: 900px) {
+      .app { grid-template-columns: 1fr; }
+      aside { position: static; height: auto; }
+      nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .topbar, .grid, .editor-shell { grid-template-columns: 1fr; display: grid; }
+      .acrobat-body { grid-template-columns: 100px minmax(320px,1fr); }
+      .property-panel { grid-column: 1 / -1; border-left: 0; border-top: 1px solid #dedfe4; }
+      .acrobat-topbar { align-items: flex-start; flex-direction: column; }
+      .editor-tool-menu { grid-template-columns: repeat(2,minmax(180px,1fr)); }
+      .health { justify-content: start; min-width: 0; }
+    }
+
+    @media (max-width: 560px) {
+      main, aside { padding: 18px; }
+      nav, .row, .row.three, .row.four { grid-template-columns: 1fr; }
+      .title h2 { font-size: 42px; }
+      .panel { border-radius: 22px; }
+      .panel-head, form, .log, .preview-tools { padding-left: 20px; padding-right: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="celebration-layer" id="celebrationLayer" aria-hidden="true"></div>
+  <div class="preview-modal" id="resultPreviewModal" role="dialog" aria-modal="true" aria-label="File preview">
+    <div class="preview-shell">
+      <div class="preview-head">
+        <div class="preview-title" id="resultPreviewTitle">Preview</div>
+        <button class="preview-close" id="resultPreviewClose" type="button" aria-label="Close preview">×</button>
+      </div>
+      <div class="preview-body" id="resultPreviewBody"></div>
+    </div>
+  </div>
+  <div class="app">
+    <aside>
+      <div class="brand">
+        <div class="mark">FC</div>
+        <div>
+          <h1>ForgeConvert</h1>
+          <p class="tagline">Acrobat-style editing, local</p>
+        </div>
+      </div>
+      <nav>
+        <button class="nav-btn" data-page="convert">Convert</button>
+        <button class="nav-btn" data-page="reverse">Export</button>
+        <button class="nav-btn active" data-page="edit">Edit PDF</button>
+      </nav>
+      <div class="theme-dock">
+        <span>Material You color</span>
+        <div class="theme-row">
+          <button class="theme-dot active" type="button" data-theme="sage" style="--dot: linear-gradient(145deg, #006c4d, #89f8c7)" aria-label="Sage theme"></button>
+          <button class="theme-dot" type="button" data-theme="ocean" style="--dot: linear-gradient(145deg, #006a6a, #74f7f7)" aria-label="Ocean theme"></button>
+          <button class="theme-dot" type="button" data-theme="violet" style="--dot: linear-gradient(145deg, #7251a5, #ebddff)" aria-label="Violet theme"></button>
+          <button class="theme-dot" type="button" data-theme="sunset" style="--dot: linear-gradient(145deg, #9a4520, #ffdbcc)" aria-label="Sunset theme"></button>
+        </div>
+      </div>
+      <div class="clock-card" aria-live="polite">
+        <div class="clock-time" id="clockTime">--:--</div>
+        <div class="clock-day" id="clockDay">Loading day</div>
+        <div class="clock-date" id="clockDate">Loading date</div>
+      </div>
+      <div class="status" id="statusBox">Checking backend capabilities...</div>
+    </aside>
+
+    <main>
+      <section class="topbar">
+        <div class="title">
+          <h2>Edit the page, not a list of tools.</h2>
+          <p>Directly edit text and images, recognize scans, restructure pages, and add interactive content from one local workspace.</p>
+        </div>
+        <div class="health" id="health"></div>
+      </section>
+
+      <section class="grid">
+        <div>
+          <div class="tool-page" id="page-convert">
+            <div class="panel">
+              <div class="panel-head">
+                <h3>Convert to PDF</h3>
+                <p>Word, Excel, PowerPoint, and Jupyter notebooks become PDFs.</p>
+              </div>
+              <form data-endpoint="/api/convert">
+                <label class="drop">
+                  <input type="file" name="files" accept=".doc,.docx,.xls,.xlsx,.ppt,.pptx,.ipynb" />
+                  <span><strong>Choose a source file</strong>DOCX, XLSX, PPTX, IPYNB and legacy Office files</span>
+                </label>
+                <input type="hidden" name="target" value="pdf" />
+                <div class="actions"><button class="primary" type="submit">Convert to PDF</button></div>
+              </form>
+            </div>
+          </div>
+
+          <div class="tool-page" id="page-reverse">
+            <div class="panel">
+              <div class="panel-head">
+                <h3>PDF to editable format</h3>
+                <p>Turn PDFs into Word, PowerPoint, Excel, notebook scaffold, or images.</p>
+              </div>
+              <form data-endpoint="/api/reverse">
+                <label class="drop">
+                  <input type="file" name="files" accept=".pdf" />
+                  <span><strong>Choose a PDF</strong>PDF reverse conversion uses the best local engine available</span>
+                </label>
+                <label>Target format
+                  <select name="target">
+                    <option value="docx">Word document (.docx)</option>
+                    <option value="pptx">PowerPoint deck (.pptx)</option>
+                    <option value="xlsx">Excel workbook (.xlsx)</option>
+                    <option value="ipynb">Notebook scaffold (.ipynb)</option>
+                    <option value="png">Page images (.zip)</option>
+                  </select>
+                </label>
+                <div class="actions"><button class="primary" type="submit">Reverse PDF</button></div>
+              </form>
+            </div>
+          </div>
+
+          <div class="tool-page" id="page-merge">
+            <div class="panel">
+              <div class="panel-head">
+                <h3>Merge PDFs</h3>
+                <p>Combine multiple PDFs in the order you select them.</p>
+              </div>
+              <form data-endpoint="/api/pdf/merge">
+                <label class="drop">
+                  <input type="file" name="files" accept=".pdf" multiple />
+                  <span><strong>Choose PDFs</strong>Select two or more files</span>
+                </label>
+                <div class="actions"><button class="primary" type="submit">Merge PDFs</button></div>
+              </form>
+            </div>
+          </div>
+
+          <div class="tool-page" id="page-split">
+            <div class="panel">
+              <div class="panel-head">
+                <h3>Split PDF</h3>
+                <p>Extract page ranges or split every page into separate files.</p>
+              </div>
+              <form data-endpoint="/api/pdf/split">
+                <label class="drop">
+                  <input type="file" name="files" accept=".pdf" />
+                  <span><strong>Choose a PDF</strong>Ranges use examples like 1-3,5,8-10</span>
+                </label>
+                <div class="row">
+                  <label>Mode
+                    <select name="mode">
+                      <option value="ranges">Page ranges</option>
+                      <option value="single">Every page</option>
+                    </select>
+                  </label>
+                  <label>Ranges
+                    <input name="ranges" placeholder="1-3,5,8-10" />
+                  </label>
+                </div>
+                <div class="actions"><button class="primary" type="submit">Split PDF</button></div>
+              </form>
+            </div>
+          </div>
+
+          <div class="tool-page active" id="page-edit">
+            <div class="acrobat-editor" id="acrobatEditor">
+              <div class="acrobat-topbar">
+                <div class="document-identity">
+                  <div class="acrobat-mark">F</div>
+                  <div>
+                    <strong id="editorDocumentName">PDF Editor</strong>
+                    <span id="editorDocumentMeta">Open a PDF to begin direct editing</span>
+                  </div>
+                </div>
+                <div class="document-actions">
+                  <input id="editorFileInput" type="file" accept=".pdf,application/pdf" hidden />
+                  <button class="secondary" id="editorOpenButton" type="button">Open PDF</button>
+                  <button class="secondary" id="editorSplitButton" type="button" disabled>Split export</button>
+                  <button class="primary" id="editorExportButton" type="button" disabled>Export PDF</button>
+                  <button class="focus-exit-button" id="editorExitFocus" type="button" hidden>Exit full screen <kbd>Esc</kbd></button>
+                </div>
+              </div>
+
+              <div class="acrobat-tools" id="acrobatTools">
+                <button class="acrobat-tool active" type="button" data-editor-mode="text"><span>T</span>Edit text</button>
+                <button class="acrobat-tool" type="button" data-editor-mode="image"><span>▧</span>Edit image</button>
+                <button class="acrobat-tool" type="button" data-editor-mode="ocr"><span>OCR</span>Scan & OCR</button>
+                <button class="acrobat-tool" type="button" data-editor-mode="pages"><span>▤</span>Pages</button>
+                <button class="acrobat-tool" type="button" data-editor-mode="link"><span>↗</span>Links</button>
+                <button class="acrobat-tool" type="button" data-editor-mode="media"><span>▶</span>Media</button>
+                <button class="tool-menu-toggle" id="editorToolMenuToggle" type="button" aria-expanded="true">Hide all tools⌃</button>
+              </div>
+
+              <div class="editor-tool-menu" id="editorToolMenu">
+                <section class="tool-menu-group">
+                  <div class="tool-menu-heading"><span class="menu-icon text-icon">T</span><div><strong>Text & type</strong><small>Edit and format page text</small></div></div>
+                  <div class="tool-menu-actions">
+                    <button type="button" data-quick-action="select-text">Edit existing text</button>
+                    <button type="button" data-quick-action="add-text">Add text box</button>
+                    <button type="button" data-quick-action="spellcheck">Spellcheck</button>
+                    <button type="button" data-quick-action="text-format">Font & paragraph</button>
+                  </div>
+                </section>
+                <section class="tool-menu-group">
+                  <div class="tool-menu-heading"><span class="menu-icon image-icon">▧</span><div><strong>Images</strong><small>Transform visual content</small></div></div>
+                  <div class="tool-menu-actions">
+                    <button type="button" data-quick-action="select-image">Move & resize</button>
+                    <button type="button" data-quick-action="add-image">Add image</button>
+                    <button type="button" data-quick-action="image-transform">Crop & rotate</button>
+                    <button type="button" data-quick-action="photoshop">Edit in Photoshop</button>
+                  </div>
+                </section>
+                <section class="tool-menu-group">
+                  <div class="tool-menu-heading"><span class="menu-icon ocr-icon">OCR</span><div><strong>Scan & OCR</strong><small>Make scans editable</small></div></div>
+                  <div class="tool-menu-actions">
+                    <button type="button" data-quick-action="ocr-page">Recognize page</button>
+                    <button type="button" data-quick-action="ocr-document">Recognize document</button>
+                    <button type="button" data-quick-action="ocr-review">Review recognized text</button>
+                  </div>
+                </section>
+                <section class="tool-menu-group">
+                  <div class="tool-menu-heading"><span class="menu-icon page-icon">▤</span><div><strong>Pages & layout</strong><small>Build the document structure</small></div></div>
+                  <div class="tool-menu-actions">
+                    <button type="button" data-quick-action="insert-page">Insert blank page</button>
+                    <button type="button" data-quick-action="reorder-pages">Reorder pages</button>
+                    <button type="button" data-quick-action="crop-page">Crop current page</button>
+                    <button type="button" data-quick-action="split-pages">Split export</button>
+                    <button type="button" data-quick-action="header-footer">Header & footer</button>
+                    <button type="button" data-quick-action="watermark">Watermark</button>
+                    <button type="button" data-quick-action="page-numbers">Page numbers</button>
+                  </div>
+                </section>
+                <section class="tool-menu-group">
+                  <div class="tool-menu-heading"><span class="menu-icon link-icon">↗</span><div><strong>Interactive</strong><small>Links, actions, and media</small></div></div>
+                  <div class="tool-menu-actions">
+                    <button type="button" data-quick-action="add-link">Add web link</button>
+                    <button type="button" data-quick-action="add-button">Add action button</button>
+                    <button type="button" data-quick-action="add-video">Embed video</button>
+                    <button type="button" data-quick-action="add-audio">Embed audio</button>
+                  </div>
+                </section>
+              </div>
+
+              <div class="acrobat-body">
+                <aside class="page-rail">
+                  <div class="rail-title"><span>Pages</span><button id="insertBlankPage" type="button" title="Insert blank page">＋</button></div>
+                  <div id="editorPageList" class="page-list"></div>
+                  <div class="rail-actions">
+                    <button id="movePageUp" type="button" title="Move page up">↑</button>
+                    <button id="movePageDown" type="button" title="Move page down">↓</button>
+                    <button id="cropPageButton" type="button" title="Crop using selection">Crop</button>
+                  </div>
+                </aside>
+
+                <section class="document-stage" id="documentStage">
+                  <div class="editor-empty" id="editorEmptyState">
+                    <div class="empty-file-icon">PDF</div>
+                    <h3>Edit PDFs like a document</h3>
+                    <p>Select text and images directly on the page. OCR scanned documents, restructure pages, and add interactive content.</p>
+                    <button class="primary" id="editorEmptyOpen" type="button">Choose a PDF</button>
+                  </div>
+                  <div class="page-canvas-shell" id="pageCanvasShell" hidden>
+                    <div class="page-canvas" id="pageCanvas">
+                      <img id="editorPageImage" alt="PDF page" draggable="false" />
+                      <div id="editorObjectLayer" class="object-layer"></div>
+                      <div id="editorDrawBox" class="editor-draw-box"></div>
+                    </div>
+                  </div>
+                  <div class="stage-status" id="editorStatus">Ready</div>
+                </section>
+
+                <aside class="property-panel">
+                  <div class="property-head">
+                    <span id="propertyTitle">Edit text</span>
+                    <small id="selectionHint">Select an object on the page</small>
+                  </div>
+                  <div id="editorProperties" class="property-content"></div>
+                  <div class="layout-properties">
+                    <h4>Document layout</h4>
+                    <label>Header<input id="layoutHeader" placeholder="Optional header" /></label>
+                    <label>Footer<input id="layoutFooter" placeholder="Optional footer" /></label>
+                    <label>Watermark<input id="layoutWatermark" placeholder="Optional watermark" /></label>
+                    <label class="toggle"><input id="layoutPageNumbers" type="checkbox" /> Add page numbers</label>
+                  </div>
+                </aside>
+              </div>
+
+              <input id="editorReplaceImage" type="file" accept="image/*" hidden />
+              <input id="editorMediaInput" type="file" accept="video/*,audio/*" hidden />
+            </div>
+          </div>
+
+          <div class="tool-page" id="page-edit-legacy" hidden>
+            <div class="panel">
+              <div class="panel-head">
+                <h3>PDF Editor</h3>
+                <p>Preview the page, select an area, choose a pro tool, and export a polished PDF.</p>
+              </div>
+              <form data-endpoint="/api/pdf/edit">
+                <input type="hidden" name="operation" value="add_text" />
+                <div class="editor-shell">
+                  <div class="editor-stage">
+                    <label class="drop">
+                      <input type="file" name="files" accept=".pdf" />
+                      <span><strong>Open PDF</strong>Select a file, load a page preview, then drag on the page to target an edit area.</span>
+                    </label>
+                    <div class="preview-tools">
+                      <label>Page
+                        <input id="previewPage" type="number" min="1" step="1" value="1" />
+                      </label>
+                      <button class="secondary" id="previewButton" type="button">Load preview</button>
+                      <span class="hint" id="previewStatus">Drag on the preview to select an area.</span>
+                    </div>
+                    <div class="pdf-preview" id="pdfPreview">
+                      <img id="previewImage" alt="PDF page preview" draggable="false" />
+                      <div class="selection-box" id="selectionBox"></div>
+                    </div>
+                    <div class="row four">
+                      <label>X %<input name="x" type="number" min="0" max="100" step="0.1" value="10" /></label>
+                      <label>Y %<input name="y" type="number" min="0" max="100" step="0.1" value="10" /></label>
+                      <label>W %<input name="width" type="number" min="1" max="100" step="0.1" value="35" /></label>
+                      <label>H %<input name="height" type="number" min="1" max="100" step="0.1" value="12" /></label>
+                    </div>
+                  </div>
+
+                  <div class="editor-controls">
+                    <div class="editor-toolbar" id="editorToolbar">
+                      <button class="tool-chip active" type="button" data-group="content" data-operation="add_text">Text</button>
+                      <button class="tool-chip" type="button" data-group="content" data-operation="replace_text">Replace</button>
+                      <button class="tool-chip" type="button" data-group="content" data-operation="add_image">Image</button>
+                      <button class="tool-chip" type="button" data-group="protect" data-operation="redact_area">Redact</button>
+                      <button class="tool-chip" type="button" data-group="annotate" data-operation="highlight">Markup</button>
+                      <button class="tool-chip" type="button" data-group="pages" data-operation="rotate">Pages</button>
+                      <button class="tool-chip" type="button" data-group="security" data-operation="encrypt">Protect</button>
+                    </div>
+
+                    <label>Pages
+                      <input name="pages" placeholder="all or 1-3,5" />
+                    </label>
+
+                    <div class="editor-group active" data-editor-group="content">
+                      <label>Content action
+                        <select class="operation-select">
+                          <option value="add_text">Add text box</option>
+                          <option value="replace_text">Replace found text</option>
+                          <option value="add_image">Add image</option>
+                          <option value="signature">Add signature</option>
+                          <option value="stamp">Stamp</option>
+                          <option value="page_numbers">Page numbers</option>
+                        </select>
+                      </label>
+                      <label>Text / Signature / Stamp
+                        <textarea name="value" rows="3" placeholder="Text, note, stamp, password, watermark, or search text"></textarea>
+                      </label>
+                      <div class="row">
+                        <label>Find text<input name="search" placeholder="Exact text to replace" /></label>
+                        <label>Replacement<input name="replacement" placeholder="New text" /></label>
+                      </div>
+                      <label>Image<input type="file" name="image" accept="image/*" /></label>
+                    </div>
+
+                    <div class="editor-group" data-editor-group="protect">
+                      <label>Remove action
+                        <select class="operation-select">
+                          <option value="redact_area">Redact selected area</option>
+                          <option value="redact_text">Find and redact text</option>
+                          <option value="whiteout">Whiteout selected area</option>
+                          <option value="crop_pages">Crop pages to selected area</option>
+                        </select>
+                      </label>
+                      <p class="editor-note">Redaction permanently removes visible content. Whiteout only covers it visually.</p>
+                    </div>
+
+                    <div class="editor-group" data-editor-group="annotate">
+                      <label>Markup action
+                        <select class="operation-select">
+                          <option value="highlight">Highlight area</option>
+                          <option value="underline_text">Underline found text</option>
+                          <option value="strike_text">Strike through found text</option>
+                          <option value="sticky_note">Sticky note</option>
+                          <option value="shape">Shape / drawing</option>
+                          <option value="watermark">Watermark</option>
+                        </select>
+                      </label>
+                      <label>Shape
+                        <select name="shape">
+                          <option value="rectangle">Rectangle</option>
+                          <option value="ellipse">Ellipse</option>
+                          <option value="line">Line</option>
+                        </select>
+                      </label>
+                    </div>
+
+                    <div class="editor-group" data-editor-group="pages">
+                      <label>Page action
+                        <select class="operation-select">
+                          <option value="rotate">Rotate pages</option>
+                          <option value="delete_pages">Delete pages</option>
+                          <option value="extract_pages">Extract pages</option>
+                          <option value="duplicate_pages">Duplicate pages</option>
+                          <option value="rearrange_pages">Rearrange pages</option>
+                          <option value="insert_blank_page">Insert blank page</option>
+                          <option value="remove_annotations">Remove annotations</option>
+                          <option value="flatten_page">Flatten pages</option>
+                          <option value="compress">Compress PDF</option>
+                        </select>
+                      </label>
+                      <div class="row">
+                        <label>Rotation
+                          <select name="rotation">
+                            <option value="90">90 degrees</option>
+                            <option value="180">180 degrees</option>
+                            <option value="270">270 degrees</option>
+                          </select>
+                        </label>
+                        <label>Page order<input name="order" placeholder="2,1,3" /></label>
+                      </div>
+                      <label>Insert after page<input name="insert_after" type="number" min="0" step="1" placeholder="0 for first page" /></label>
+                    </div>
+
+                    <div class="editor-group" data-editor-group="security">
+                      <label>Security action
+                        <select class="operation-select">
+                          <option value="encrypt">Password protect</option>
+                        </select>
+                      </label>
+                      <p class="editor-note">Enter the password in the text field above, then apply the edit.</p>
+                    </div>
+
+                    <div class="row three">
+                      <label>Font
+                        <select name="font">
+                          <option value="helv">Helvetica</option>
+                          <option value="tiro">Times Roman</option>
+                          <option value="cour">Courier</option>
+                          <option value="heit">Helvetica Italic</option>
+                          <option value="hebo">Helvetica Bold</option>
+                        </select>
+                      </label>
+                      <label>Size<input name="font_size" type="number" min="6" max="96" step="1" value="12" /></label>
+                      <label>Align
+                        <select name="align">
+                          <option value="left">Left</option>
+                          <option value="center">Center</option>
+                          <option value="right">Right</option>
+                          <option value="justify">Justify</option>
+                        </select>
+                      </label>
+                    </div>
+                    <div class="row three">
+                      <label>Color<input name="color" type="color" value="#17212b" /></label>
+                      <label>Fill<input name="fill" type="color" value="#ffffff" /></label>
+                      <label>Opacity<input name="opacity" type="number" min="0.05" max="1" step="0.05" value="0.35" /></label>
+                    </div>
+                    <div class="row">
+                      <label>Page number prefix<input name="prefix" placeholder="Page" /></label>
+                      <label class="toggle"><input type="checkbox" name="fill_box" />Fill text box</label>
+                    </div>
+                    <div class="editor-actions">
+                      <button class="primary" type="submit">Apply edit</button>
+                      <span class="hint" id="activeEditorTool">Text tool ready</span>
+                    </div>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="tool-page" id="page-tools">
+            <div class="panel">
+              <div class="panel-head">
+                <h3>PDF Tools</h3>
+                <p>Stirling-style utility tools for extracting, optimizing, inspecting, and cleaning PDFs.</p>
+              </div>
+              <form data-endpoint="/api/pdf/tools">
+                <label class="drop">
+                  <input type="file" name="files" accept=".pdf" />
+                  <span><strong>Choose a PDF</strong>Run a utility tool and download the generated result</span>
+                </label>
+                <div class="row">
+                  <label>Tool
+                    <select name="operation">
+                      <option value="extract_text">Extract text</option>
+                      <option value="extract_images">Extract images ZIP</option>
+                      <option value="grayscale">Convert to grayscale</option>
+                      <option value="remove_blank_pages">Remove blank pages</option>
+                      <option value="repair_optimize">Repair / optimize</option>
+                      <option value="metadata_report">Metadata report</option>
+                      <option value="set_metadata">Set metadata</option>
+                    </select>
+                  </label>
+                  <label>Title
+                    <input name="title" placeholder="Optional metadata title" />
+                  </label>
+                </div>
+                <div class="row three">
+                  <label>Author
+                    <input name="author" placeholder="Optional author" />
+                  </label>
+                  <label>Subject
+                    <input name="subject" placeholder="Optional subject" />
+                  </label>
+                  <label>Keywords
+                    <input name="keywords" placeholder="pdf, document, archive" />
+                  </label>
+                </div>
+                <div class="actions"><button class="primary" type="submit">Run PDF tool</button></div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Activity</h3>
+            <p>Completed files appear here with download links.</p>
+          </div>
+          <div class="log" id="log"></div>
+        </div>
+        <div class="panel chat-panel">
+          <div class="panel-head">
+            <h3>Ask the file</h3>
+            <p>Chat with the latest generated output. For stronger free AI answers, run Ollama locally with a model such as llama3.2.</p>
+          </div>
+          <div class="chat-status" id="chatStatus">Generate a file to start asking questions.</div>
+          <div class="chat-log" id="chatLog">
+            <div class="chat-msg bot">I’ll answer questions about the file that was just generated.</div>
+          </div>
+          <form class="chat-form" id="chatForm">
+            <input id="chatQuestion" name="question" placeholder="Ask about the generated file..." autocomplete="off" />
+            <button class="primary" type="submit">Ask</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const log = document.querySelector('#log');
+    const health = document.querySelector('#health');
+    const statusBox = document.querySelector('#statusBox');
+    const editorFileInput = document.querySelector('#editorFileInput');
+    const acrobatEditor = document.querySelector('#acrobatEditor');
+    const editorExitFocus = document.querySelector('#editorExitFocus');
+    const editorOpenButton = document.querySelector('#editorOpenButton');
+    const editorEmptyOpen = document.querySelector('#editorEmptyOpen');
+    const editorExportButton = document.querySelector('#editorExportButton');
+    const editorSplitButton = document.querySelector('#editorSplitButton');
+    const editorPageList = document.querySelector('#editorPageList');
+    const editorEmptyState = document.querySelector('#editorEmptyState');
+    const pageCanvasShell = document.querySelector('#pageCanvasShell');
+    const pageCanvas = document.querySelector('#pageCanvas');
+    const editorPageImage = document.querySelector('#editorPageImage');
+    const editorObjectLayer = document.querySelector('#editorObjectLayer');
+    const editorDrawBox = document.querySelector('#editorDrawBox');
+    const editorProperties = document.querySelector('#editorProperties');
+    const propertyTitle = document.querySelector('#propertyTitle');
+    const selectionHint = document.querySelector('#selectionHint');
+    const editorStatus = document.querySelector('#editorStatus');
+    const editorReplaceImage = document.querySelector('#editorReplaceImage');
+    const editorMediaInput = document.querySelector('#editorMediaInput');
+    const chatStatus = document.querySelector('#chatStatus');
+    const chatLog = document.querySelector('#chatLog');
+    const chatForm = document.querySelector('#chatForm');
+    const chatQuestion = document.querySelector('#chatQuestion');
+    let activeGeneratedFile = null;
+    const editorState = {
+      documentId: null,
+      filename: '',
+      pageCount: 0,
+      currentIndex: 0,
+      pageOrder: [],
+      pageModels: {},
+      selectedId: null,
+      mode: 'text',
+      capabilities: {},
+      pendingUpload: null,
+      pendingDraw: null
+    };
+
+    document.querySelectorAll('.nav-btn').forEach(button => {
+      button.addEventListener('click', () => {
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tool-page').forEach(p => p.classList.remove('active'));
+        button.classList.add('active');
+        document.querySelector(`#page-${button.dataset.page}`).classList.add('active');
+      });
+    });
+
+    document.querySelectorAll('.theme-dot').forEach(button => {
+      button.addEventListener('click', () => {
+        const theme = button.dataset.theme;
+        document.body.dataset.theme = theme === 'sage' ? '' : theme;
+        document.querySelectorAll('.theme-dot').forEach(item => item.classList.remove('active'));
+        button.classList.add('active');
+      });
+    });
+
+    function refreshFocusedEditorPage() {
+      if (!editorState.documentId || pageCanvasShell.hidden) return;
+      const selected = editorState.selectedId;
+      renderCurrentEditorPage();
+      if (selected && objectById(selected)) selectEditorObject(selected);
+    }
+
+    function enterEditorFocusMode() {
+      const alreadyFocused = acrobatEditor.classList.contains('editor-focus-mode');
+      if (!alreadyFocused) {
+        acrobatEditor.classList.add('editor-focus-mode');
+        document.body.classList.add('editor-focus-active');
+        editorExitFocus.hidden = false;
+      }
+      editorToolMenu.classList.add('collapsed');
+      editorToolMenuToggle.textContent = 'Show all tools⌄';
+      editorToolMenuToggle.setAttribute('aria-expanded', 'false');
+      if (!alreadyFocused) requestAnimationFrame(() => requestAnimationFrame(refreshFocusedEditorPage));
+    }
+
+    function exitEditorFocusMode() {
+      if (!acrobatEditor.classList.contains('editor-focus-mode')) return;
+      acrobatEditor.classList.remove('editor-focus-mode');
+      document.body.classList.remove('editor-focus-active');
+      editorExitFocus.hidden = true;
+      editorToolMenu.classList.remove('collapsed');
+      editorToolMenuToggle.textContent = 'Hide all tools⌃';
+      editorToolMenuToggle.setAttribute('aria-expanded', 'true');
+      requestAnimationFrame(() => requestAnimationFrame(refreshFocusedEditorPage));
+    }
+
+    editorExitFocus.addEventListener('click', exitEditorFocusMode);
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && acrobatEditor.classList.contains('editor-focus-mode')) exitEditorFocusMode();
+    });
+
+    function setEditorMode(mode) {
+      enterEditorFocusMode();
+      editorState.mode = mode;
+      editorState.pendingDraw = null;
+      document.querySelectorAll('[data-editor-mode]').forEach(button => {
+        button.classList.toggle('active', button.dataset.editorMode === mode);
+      });
+      const labels = { text: 'Edit text', image: 'Edit image', ocr: 'Scan & OCR', pages: 'Page layout', link: 'Links & buttons', media: 'Video & audio' };
+      propertyTitle.textContent = labels[mode] || 'Properties';
+      renderEditorProperties();
+    }
+
+    document.querySelectorAll('[data-editor-mode]').forEach(button => {
+      button.addEventListener('click', () => setEditorMode(button.dataset.editorMode));
+    });
+
+    const editorToolMenu = document.querySelector('#editorToolMenu');
+    const editorToolMenuToggle = document.querySelector('#editorToolMenuToggle');
+    editorToolMenuToggle.addEventListener('click', () => {
+      const collapsed = editorToolMenu.classList.toggle('collapsed');
+      editorToolMenuToggle.textContent = collapsed ? 'Show all tools⌄' : 'Hide all tools⌃';
+      editorToolMenuToggle.setAttribute('aria-expanded', String(!collapsed));
+    });
+
+    function editorDocumentRequired() {
+      if (editorState.documentId) return true;
+      setEditorStatus('Open a PDF before choosing an editing action.');
+      editorFileInput.click();
+      return false;
+    }
+
+    editorToolMenu.addEventListener('click', async event => {
+      const button = event.target.closest('[data-quick-action]');
+      if (!button) return;
+      const action = button.dataset.quickAction;
+      if (!editorDocumentRequired()) return;
+      if (action === 'select-text' || action === 'spellcheck' || action === 'text-format') {
+        setEditorMode('text');
+        setEditorStatus(action === 'spellcheck' ? 'Double-click text to edit it; browser spellcheck is active.' : 'Select or double-click a text block on the page.');
+      } else if (action === 'add-text') {
+        setEditorMode('text');
+        addEditorObject('text', { text: 'New text', fontFamily: 'Arial', pdfFont: 'helv', fontSize: 12, color: '#17212b', align: 'left' });
+      } else if (action === 'select-image' || action === 'image-transform') {
+        setEditorMode('image');
+        setEditorStatus('Select an image to move, resize, crop, or rotate it.');
+      } else if (action === 'add-image') {
+        setEditorMode('image');
+        editorState.pendingUpload = { type: 'new-image' };
+        editorReplaceImage.click();
+      } else if (action === 'photoshop') {
+        setEditorMode('image');
+        const selected = objectById(editorState.selectedId);
+        if (selected?.type === 'image' && selected.xref && editorState.capabilities.photoshop) openImageInPhotoshop(selected);
+        else setEditorStatus(editorState.capabilities.photoshop ? 'Select an existing PDF image, then choose Edit in Photoshop.' : 'Photoshop is not installed or PHOTOSHOP_PATH is not configured.');
+      } else if (action === 'ocr-page') {
+        setEditorMode('ocr');
+        await runEditorOcr();
+      } else if (action === 'ocr-document') {
+        setEditorMode('ocr');
+        await runEditorDocumentOcr(button);
+      } else if (action === 'ocr-review') {
+        setEditorMode('text');
+        const firstOcr = currentPageModel()?.objects.find(object => object.ocr && !object.deleted);
+        if (firstOcr) selectEditorObject(firstOcr.id);
+        else setEditorStatus('No recognized text is loaded on this page. Run OCR first.');
+      } else if (action === 'insert-page') {
+        setEditorMode('pages');
+        document.querySelector('#insertBlankPage').click();
+      } else if (action === 'reorder-pages') {
+        setEditorMode('pages');
+        setEditorStatus('Select a thumbnail, then use the up and down controls below the page rail.');
+      } else if (action === 'crop-page') {
+        setEditorMode('pages');
+        document.querySelector('#cropPageButton').click();
+      } else if (action === 'split-pages') {
+        await exportEditorDocument(true);
+      } else if (action === 'header-footer') {
+        setEditorMode('pages');
+        document.querySelector('#layoutHeader').focus();
+        setEditorStatus('Enter a custom header and footer in Document layout.');
+      } else if (action === 'watermark') {
+        setEditorMode('pages');
+        document.querySelector('#layoutWatermark').focus();
+      } else if (action === 'page-numbers') {
+        setEditorMode('pages');
+        document.querySelector('#layoutPageNumbers').checked = true;
+        document.querySelector('#layoutPageNumbers').focus();
+        setEditorStatus('Page numbers enabled for export.');
+      } else if (action === 'add-link') {
+        setEditorMode('link');
+        addEditorObject('link', { label: 'Open link', url: 'https://', targetPage: null });
+      } else if (action === 'add-button') {
+        setEditorMode('link');
+        addEditorObject('button', { label: 'Continue', url: '', targetPage: 1 });
+      } else if (action === 'add-video' || action === 'add-audio') {
+        const kind = action === 'add-video' ? 'video' : 'audio';
+        setEditorMode('media');
+        editorState.pendingUpload = { type: 'media', kind };
+        editorMediaInput.accept = `${kind}/*`;
+        editorMediaInput.click();
+      }
+    });
+
+    function updateClock() {
+      const now = new Date();
+      document.querySelector('#clockTime').textContent = now.toLocaleTimeString([], {
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+      document.querySelector('#clockDay').textContent = now.toLocaleDateString([], {
+        weekday: 'long'
+      });
+      document.querySelector('#clockDate').textContent = now.toLocaleDateString([], {
+        month: 'long',
+        day: 'numeric',
+        year: 'numeric'
+      });
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    function addJob(title, detail, url, error = false) {
+      const item = document.createElement('div');
+      item.className = `job${error ? ' error' : ''}`;
+      const previewable = url && canPreview(url);
+      item.innerHTML = `
+        <div class="job-title"><span>${title}</span><small>${new Date().toLocaleTimeString()}</small></div>
+        <p>${detail}</p>
+        ${url ? `
+          <div class="job-actions">
+            ${previewable ? `<button class="preview-link" type="button" data-preview-url="${previewUrl(url)}">Preview</button>` : ''}
+            <a class="download" href="${url}">Download result</a>
+          </div>
+        ` : ''}
+      `;
+      const previewButton = item.querySelector('[data-preview-url]');
+      if (previewButton) {
+        previewButton.addEventListener('click', () => openResultPreview(previewButton.dataset.previewUrl));
+      }
+      log.prepend(item);
+    }
+
+    function setActiveGeneratedFile(url) {
+      if (!url) return;
+      activeGeneratedFile = resultFilename(url);
+      chatStatus.textContent = `Chatting about ${activeGeneratedFile}`;
+      addChatMessage('bot', `I’m ready to answer questions about ${activeGeneratedFile}.`);
+    }
+
+    function addChatMessage(role, text) {
+      const message = document.createElement('div');
+      message.className = `chat-msg ${role}`;
+      message.textContent = text;
+      chatLog.appendChild(message);
+      chatLog.scrollTop = chatLog.scrollHeight;
+    }
+
+    function resultFilename(url) {
+      return decodeURIComponent(url.split('/').pop().split('?')[0]);
+    }
+
+    function fileExtension(url) {
+      return resultFilename(url).split('.').pop().toLowerCase();
+    }
+
+    function canPreview(url) {
+      return ['pdf', 'png', 'jpg', 'jpeg', 'gif', 'webp', 'svg', 'txt', 'json', 'ipynb', 'csv', 'html', 'htm'].includes(fileExtension(url));
+    }
+
+    function previewUrl(downloadUrl) {
+      return downloadUrl.replace(/^\/download\//, '/preview/');
+    }
+
+    function openResultPreview(url) {
+      const modal = document.querySelector('#resultPreviewModal');
+      const title = document.querySelector('#resultPreviewTitle');
+      const body = document.querySelector('#resultPreviewBody');
+      const ext = fileExtension(url);
+      title.textContent = resultFilename(url);
+      body.innerHTML = '';
+      if (['png', 'jpg', 'jpeg', 'gif', 'webp', 'svg'].includes(ext)) {
+        const image = document.createElement('img');
+        image.src = url;
+        image.alt = title.textContent;
+        body.appendChild(image);
+      } else {
+        const frame = document.createElement('iframe');
+        frame.src = url;
+        frame.title = title.textContent;
+        body.appendChild(frame);
+      }
+      modal.classList.add('open');
+    }
+
+    function closeResultPreview() {
+      const modal = document.querySelector('#resultPreviewModal');
+      document.querySelector('#resultPreviewBody').innerHTML = '';
+      modal.classList.remove('open');
+    }
+
+    document.querySelector('#resultPreviewClose').addEventListener('click', closeResultPreview);
+    document.querySelector('#resultPreviewModal').addEventListener('click', event => {
+      if (event.target.id === 'resultPreviewModal') closeResultPreview();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') closeResultPreview();
+    });
+
+    chatForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      const question = chatQuestion.value.trim();
+      if (!activeGeneratedFile) {
+        addChatMessage('bot', 'Generate a file first, then I can answer questions about it.');
+        return;
+      }
+      if (!question) return;
+      addChatMessage('user', question);
+      chatQuestion.value = '';
+      const button = chatForm.querySelector('button');
+      const original = button.textContent;
+      button.disabled = true;
+      button.textContent = 'Thinking...';
+      try {
+        const response = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ filename: activeGeneratedFile, question })
+        });
+        const result = await readJsonResponse(response);
+        if (!response.ok) throw new Error(result.error || 'The assistant could not read that file.');
+        const mode = result.mode === 'local-llm' ? 'Local AI model' : result.mode === 'notebooklm-local' ? 'NotebookLM-local' : 'Offline assistant';
+        addChatMessage('bot', `${mode}\n\n${result.answer}`);
+      } catch (error) {
+        addChatMessage('bot', error.message);
+      } finally {
+        button.disabled = false;
+        button.textContent = original;
+      }
+    });
+
+    function playSuccessSound() {
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        const context = new AudioContext();
+        const now = context.currentTime;
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((frequency, index) => {
+          const oscillator = context.createOscillator();
+          const gain = context.createGain();
+          oscillator.type = 'sine';
+          oscillator.frequency.setValueAtTime(frequency, now + index * 0.08);
+          gain.gain.setValueAtTime(0, now + index * 0.08);
+          gain.gain.linearRampToValueAtTime(0.08, now + index * 0.08 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + index * 0.08 + 0.28);
+          oscillator.connect(gain);
+          gain.connect(context.destination);
+          oscillator.start(now + index * 0.08);
+          oscillator.stop(now + index * 0.08 + 0.3);
+        });
+        setTimeout(() => context.close(), 900);
+      } catch {
+        // Sound is optional; some browsers block audio APIs.
+      }
+
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const voice = new SpeechSynthesisUtterance("Hurrah, it's successful");
+        voice.rate = 1.02;
+        voice.pitch = 1.08;
+        voice.volume = 0.8;
+        window.speechSynthesis.speak(voice);
+      }
+    }
+
+    function celebrateSuccess() {
+      const layer = document.querySelector('#celebrationLayer');
+      const count = Math.min(90, Math.max(42, Math.floor(window.innerWidth / 16)));
+      for (let index = 0; index < count; index += 1) {
+        const fire = document.createElement('span');
+        fire.className = 'fire-pop';
+        fire.textContent = '🔥';
+        const side = index % 4;
+        const x = side === 0 ? 0 : side === 1 ? window.innerWidth : Math.random() * window.innerWidth;
+        const y = side === 2 ? 0 : side === 3 ? window.innerHeight : Math.random() * window.innerHeight;
+        const centerX = window.innerWidth / 2;
+        const centerY = window.innerHeight / 2;
+        const dx = (centerX - x) * (0.25 + Math.random() * 0.65) + (Math.random() - 0.5) * 420;
+        const dy = (centerY - y) * (0.25 + Math.random() * 0.65) + (Math.random() - 0.5) * 420;
+        fire.style.left = `${x}px`;
+        fire.style.top = `${y}px`;
+        fire.style.setProperty('--dx', `${dx}px`);
+        fire.style.setProperty('--dy', `${dy}px`);
+        fire.style.setProperty('--size', `${22 + Math.random() * 28}px`);
+        fire.style.setProperty('--duration', `${900 + Math.random() * 900}ms`);
+        fire.style.setProperty('--rotate', `${Math.random() * 280 - 140}deg`);
+        layer.appendChild(fire);
+        fire.addEventListener('animationend', () => fire.remove(), { once: true });
+      }
+      playSuccessSound();
+    }
+
+    async function readJsonResponse(response) {
+      const text = await response.text();
+      if (!text.trim()) {
+        throw new Error(`The server returned an empty response (${response.status}). Make sure you opened the app through http://127.0.0.1:5001, not the HTML file directly.`);
+      }
+      try {
+        return JSON.parse(text);
+      } catch {
+        throw new Error(`The server returned a non-JSON response (${response.status}). Check that the Flask backend is running for this project.`);
+      }
+    }
+
+    document.querySelectorAll('form[data-endpoint]').forEach(form => {
+      form.addEventListener('submit', async event => {
+        event.preventDefault();
+        const fileInput = form.querySelector('input[type="file"]');
+        if (!fileInput.files.length) {
+          addJob('No file selected', 'Choose at least one file before running the tool.', null, true);
+          return;
+        }
+        const data = new FormData(form);
+        const button = form.querySelector('button[type="submit"]');
+        const original = button.textContent;
+        button.disabled = true;
+        button.textContent = 'Working...';
+        addJob('Started', `${original} is running locally.`, null);
+        try {
+          const response = await fetch(form.dataset.endpoint, { method: 'POST', body: data });
+          const result = await readJsonResponse(response);
+          if (!response.ok) throw new Error(result.error || 'The server could not complete the job.');
+          addJob('Finished', result.message || 'Your file is ready.', result.download_url);
+          setActiveGeneratedFile(result.download_url);
+          celebrateSuccess();
+        } catch (error) {
+          addJob('Failed', error.message, null, true);
+        } finally {
+          button.disabled = false;
+          button.textContent = original;
+        }
+      });
+    });
+
+    function escapeEditorHtml(value) {
+      return String(value ?? '').replace(/[&<>'"]/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' })[char]);
+    }
+
+    function currentPageEntry() {
+      return editorState.pageOrder[editorState.currentIndex] || null;
+    }
+
+    function currentPageModel() {
+      const entry = currentPageEntry();
+      return entry && entry.source ? editorState.pageModels[entry.source] : null;
+    }
+
+    function setEditorStatus(message) {
+      editorStatus.textContent = message;
+    }
+
+    function storeEditorPage(payload) {
+      if (editorState.pageModels[payload.page]) {
+        editorState.pageModels[payload.page].previewUrl = payload.previewUrl;
+        return editorState.pageModels[payload.page];
+      }
+      const objects = [...payload.textBlocks, ...payload.imageBlocks, ...payload.links].map(object => ({
+        ...object,
+        sourceBbox: [...object.bbox],
+        page: payload.page,
+        existing: object.type === 'link'
+      }));
+      editorState.pageModels[payload.page] = {
+        width: payload.width,
+        height: payload.height,
+        previewUrl: payload.previewUrl,
+        objects
+      };
+      return editorState.pageModels[payload.page];
+    }
+
+    async function openEditorPdf(file) {
+      const data = new FormData();
+      data.append('file', file);
+      editorOpenButton.disabled = true;
+      setEditorStatus('Opening PDF and detecting page objects…');
+      try {
+        const response = await fetch('/api/editor/open', { method: 'POST', body: data });
+        const result = await readJsonResponse(response);
+        if (!response.ok) throw new Error(result.error || 'Could not open the PDF.');
+        Object.assign(editorState, {
+          documentId: result.documentId,
+          filename: result.filename,
+          pageCount: result.pageCount,
+          currentIndex: 0,
+          pageOrder: result.pageOrder,
+          pageModels: {},
+          selectedId: null,
+          capabilities: result.capabilities || {}
+        });
+        storeEditorPage(result);
+        document.querySelector('#editorDocumentName').textContent = result.title || result.filename;
+        document.querySelector('#editorDocumentMeta').textContent = `${result.pageCount} page${result.pageCount === 1 ? '' : 's'} · OCR ${result.capabilities.ocr ? 'ready' : 'unavailable'} · Photoshop ${result.capabilities.photoshop ? 'connected' : 'not installed'}`;
+        editorEmptyState.hidden = true;
+        pageCanvasShell.hidden = false;
+        editorExportButton.disabled = false;
+        editorSplitButton.disabled = false;
+        renderEditorPageList();
+        renderCurrentEditorPage();
+        setEditorStatus('Double-click text to edit it directly.');
+      } catch (error) {
+        addJob('Editor failed', error.message, null, true);
+        setEditorStatus(error.message);
+      } finally {
+        editorOpenButton.disabled = false;
+      }
+    }
+
+    editorOpenButton.addEventListener('click', () => editorFileInput.click());
+    editorEmptyOpen.addEventListener('click', () => editorFileInput.click());
+    editorFileInput.addEventListener('change', () => {
+      if (editorFileInput.files[0]) openEditorPdf(editorFileInput.files[0]);
+    });
+
+    function renderEditorPageList() {
+      editorPageList.innerHTML = '';
+      editorState.pageOrder.forEach((entry, index) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = `page-thumb ${index === editorState.currentIndex ? 'active' : ''}`;
+        const model = entry.source ? editorState.pageModels[entry.source] : null;
+        button.innerHTML = `<span class="page-thumb-preview">${model ? `<img src="${model.previewUrl}" alt="Page ${entry.source}">` : (entry.blank ? 'Blank' : `Page ${entry.source}`)}</span><small>${entry.blank ? 'Inserted page' : `Page ${entry.source}`}</small>`;
+        button.addEventListener('click', async () => {
+          editorState.currentIndex = index;
+          editorState.selectedId = null;
+          if (entry.source && !editorState.pageModels[entry.source]) await loadEditorPage(entry.source);
+          renderEditorPageList();
+          renderCurrentEditorPage();
+        });
+        editorPageList.appendChild(button);
+      });
+    }
+
+    async function loadEditorPage(pageNumber) {
+      setEditorStatus(`Loading page ${pageNumber}…`);
+      const response = await fetch(`/api/editor/page/${editorState.documentId}/${pageNumber}`);
+      const result = await readJsonResponse(response);
+      if (!response.ok) throw new Error(result.error || 'Could not load the page.');
+      storeEditorPage(result);
+      setEditorStatus(`Page ${pageNumber} ready`);
+    }
+
+    function renderCurrentEditorPage() {
+      const entry = currentPageEntry();
+      editorObjectLayer.innerHTML = '';
+      editorState.selectedId = null;
+      if (!entry) return;
+      if (entry.blank) {
+        const width = entry.width || 612;
+        const height = entry.height || 792;
+        pageCanvas.style.aspectRatio = `${width} / ${height}`;
+        editorPageImage.removeAttribute('src');
+        editorPageImage.style.display = 'none';
+        editorPageImage.style.background = 'white';
+        renderEditorProperties();
+        return;
+      }
+      const model = editorState.pageModels[entry.source];
+      if (!model) return;
+      pageCanvas.style.aspectRatio = `${model.width} / ${model.height}`;
+      editorPageImage.style.display = 'block';
+      editorPageImage.style.background = 'white';
+      editorPageImage.src = model.previewUrl;
+      model.objects.filter(object => !object.deleted).forEach(renderEditorObject);
+      renderEditorProperties();
+    }
+
+    function objectById(id) {
+      const model = currentPageModel();
+      return model ? model.objects.find(object => object.id === id) : null;
+    }
+
+    function positionEditorObject(element, object, model) {
+      const [x0, y0, x1, y1] = object.bbox;
+      element.style.left = `${x0 / model.width * 100}%`;
+      element.style.top = `${y0 / model.height * 100}%`;
+      element.style.width = `${(x1 - x0) / model.width * 100}%`;
+      element.style.height = `${(y1 - y0) / model.height * 100}%`;
+      if (object.type === 'text') {
+        element.style.fontFamily = object.fontFamily || 'Arial';
+        element.style.fontSize = `${Math.max(7, object.fontSize * pageCanvas.clientWidth / model.width)}px`;
+        element.style.setProperty('--object-text-color', object.color || '#111111');
+        element.style.textAlign = object.align || 'left';
+      }
+      if (object.type === 'image') element.style.transform = `rotate(${object.rotation || 0}deg)`;
+    }
+
+    function renderEditorObject(object) {
+      const model = currentPageModel();
+      const element = document.createElement('div');
+      element.className = `pdf-object object-${object.type}${editorState.selectedId === object.id ? ' selected' : ''}`;
+      element.dataset.objectId = object.id;
+      positionEditorObject(element, object, model);
+      if (object.type === 'text') {
+        element.textContent = object.text;
+        element.spellcheck = true;
+        element.addEventListener('dblclick', event => {
+          event.stopPropagation();
+          selectEditorObject(object.id);
+          element.contentEditable = 'true';
+          element.focus();
+          setEditorStatus('Editing text · browser spellcheck is active · text will auto-reflow on export');
+        });
+        element.addEventListener('input', () => { object.text = element.innerText; });
+        element.addEventListener('blur', () => { element.contentEditable = 'false'; object.text = element.innerText; renderEditorProperties(); });
+      } else if (object.type === 'image') {
+        element.innerHTML = `<img src="${object.url}" alt="Editable PDF image">`;
+      } else {
+        element.textContent = object.label || object.type;
+      }
+      const handle = document.createElement('span');
+      handle.className = 'object-handle';
+      element.appendChild(handle);
+      editorObjectLayer.appendChild(element);
+    }
+
+    function selectEditorObject(id) {
+      editorState.selectedId = id;
+      const object = objectById(id);
+      if (object) {
+        if (object.type === 'text') editorState.mode = 'text';
+        else if (object.type === 'image') editorState.mode = 'image';
+        else if (['link', 'button'].includes(object.type)) editorState.mode = 'link';
+        else editorState.mode = 'media';
+        document.querySelectorAll('[data-editor-mode]').forEach(button => button.classList.toggle('active', button.dataset.editorMode === editorState.mode));
+      }
+      document.querySelectorAll('.pdf-object').forEach(element => element.classList.toggle('selected', element.dataset.objectId === id));
+      renderEditorProperties();
+    }
+
+    let objectTransform = null;
+    editorObjectLayer.addEventListener('pointerdown', event => {
+      const element = event.target.closest('.pdf-object');
+      if (!element) return;
+      const object = objectById(element.dataset.objectId);
+      if (!object) return;
+      selectEditorObject(object.id);
+      if (element.contentEditable === 'true') return;
+      event.preventDefault();
+      objectTransform = {
+        object,
+        resize: event.target.classList.contains('object-handle'),
+        startX: event.clientX,
+        startY: event.clientY,
+        bbox: [...object.bbox],
+        model: currentPageModel()
+      };
+    });
+
+    window.addEventListener('pointermove', event => {
+      if (!objectTransform) return;
+      const scaleX = objectTransform.model.width / pageCanvas.clientWidth;
+      const scaleY = objectTransform.model.height / pageCanvas.clientHeight;
+      const dx = (event.clientX - objectTransform.startX) * scaleX;
+      const dy = (event.clientY - objectTransform.startY) * scaleY;
+      const [x0, y0, x1, y1] = objectTransform.bbox;
+      if (objectTransform.resize) {
+        objectTransform.object.bbox = [x0, y0, Math.max(x0 + 8, Math.min(objectTransform.model.width, x1 + dx)), Math.max(y0 + 8, Math.min(objectTransform.model.height, y1 + dy))];
+      } else {
+        const width = x1 - x0;
+        const height = y1 - y0;
+        const left = Math.max(0, Math.min(objectTransform.model.width - width, x0 + dx));
+        const top = Math.max(0, Math.min(objectTransform.model.height - height, y0 + dy));
+        objectTransform.object.bbox = [left, top, left + width, top + height];
+      }
+      const element = editorObjectLayer.querySelector(`[data-object-id="${objectTransform.object.id}"]`);
+      if (element) positionEditorObject(element, objectTransform.object, objectTransform.model);
+    });
+    window.addEventListener('pointerup', () => { objectTransform = null; });
+
+    function addEditorObject(type, extra = {}) {
+      const model = currentPageModel();
+      const entry = currentPageEntry();
+      if (!model || !entry?.source) {
+        addJob('Select a PDF page', 'Interactive objects currently require a source PDF page.', null, true);
+        return null;
+      }
+      const object = {
+        id: `new-${type}-${Date.now()}-${Math.random().toString(16).slice(2)}`,
+        type,
+        page: entry.source,
+        bbox: [model.width * .22, model.height * .22, model.width * .66, model.height * .31],
+        sourceBbox: null,
+        replaceOriginal: false,
+        ...extra
+      };
+      model.objects.push(object);
+      editorState.selectedId = object.id;
+      renderCurrentEditorPage();
+      selectEditorObject(object.id);
+      return object;
+    }
+
+    function bindObjectPropertyInputs(object) {
+      editorProperties.querySelectorAll('[data-object-field]').forEach(input => {
+        input.addEventListener('input', () => {
+          const field = input.dataset.objectField;
+          object[field] = input.type === 'number' ? Number(input.value) : input.value;
+          if (field === 'fontFamily') object.pdfFont = input.value === 'Times New Roman' ? 'tiro' : input.value === 'Courier New' ? 'cour' : 'helv';
+          object.changed = true;
+          renderCurrentEditorPage();
+          selectEditorObject(object.id);
+        });
+      });
+      editorProperties.querySelectorAll('[data-crop-index]').forEach(input => {
+        input.addEventListener('input', () => {
+          object.crop = object.crop || [0,0,0,0];
+          object.crop[Number(input.dataset.cropIndex)] = Number(input.value);
+          object.changed = true;
+        });
+      });
+    }
+
+    function renderEditorProperties() {
+      const object = objectById(editorState.selectedId);
+      selectionHint.textContent = object ? `${object.type} selected` : 'Select an object on the page';
+      if (object?.type === 'text') {
+        propertyTitle.textContent = object.ocr ? 'OCR text' : 'Edit text';
+        editorProperties.innerHTML = `
+          <label>Text<textarea data-object-field="text" spellcheck="true">${escapeEditorHtml(object.text)}</textarea></label>
+          <label>Font<select data-object-field="fontFamily"><option ${object.fontFamily === 'Arial' ? 'selected' : ''}>Arial</option><option ${object.fontFamily === 'Times New Roman' ? 'selected' : ''}>Times New Roman</option><option ${object.fontFamily === 'Courier New' ? 'selected' : ''}>Courier New</option></select></label>
+          <div class="property-row"><label>Size<input data-object-field="fontSize" type="number" min="6" max="96" value="${object.fontSize || 12}"></label><label>Color<input data-object-field="color" type="color" value="${object.color || '#111111'}"></label></div>
+          <label>Alignment<select data-object-field="align"><option value="left" ${object.align === 'left' ? 'selected' : ''}>Left</option><option value="center" ${object.align === 'center' ? 'selected' : ''}>Center</option><option value="right" ${object.align === 'right' ? 'selected' : ''}>Right</option><option value="justify" ${object.align === 'justify' ? 'selected' : ''}>Justify</option></select></label>
+          <div class="capability-card ready">Spellcheck is enabled. Text wraps inside the resized box and the exporter reduces font size only when needed to prevent clipping.</div>
+          <button class="secondary property-danger" id="deleteEditorObject" type="button">Delete text</button>`;
+        bindObjectPropertyInputs(object);
+      } else if (object?.type === 'image') {
+        propertyTitle.textContent = 'Edit image';
+        editorProperties.innerHTML = `
+          <label>Rotation<input data-object-field="rotation" type="number" min="-360" max="360" step="1" value="${object.rotation || 0}"></label>
+          <div class="property-row"><label>Crop left %<input data-crop-index="0" type="number" min="0" max="95" value="${object.crop?.[0] || 0}"></label><label>Crop top %<input data-crop-index="1" type="number" min="0" max="95" value="${object.crop?.[1] || 0}"></label></div>
+          <div class="property-row"><label>Crop right %<input data-crop-index="2" type="number" min="0" max="95" value="${object.crop?.[2] || 0}"></label><label>Crop bottom %<input data-crop-index="3" type="number" min="0" max="95" value="${object.crop?.[3] || 0}"></label></div>
+          <button class="secondary" id="replaceEditorImageButton" type="button">Replace image</button>
+          <button class="secondary" id="photoshopEditorButton" type="button" ${editorState.capabilities.photoshop && object.xref ? '' : 'disabled'}>Open in Photoshop</button>
+          <div class="capability-card ${editorState.capabilities.photoshop && object.xref ? 'ready' : ''}">${!editorState.capabilities.photoshop ? 'Photoshop is not installed on this computer. Install it or set PHOTOSHOP_PATH to enable direct handoff.' : object.xref ? 'Photoshop is connected. Save the image in Photoshop before exporting.' : 'Photoshop handoff is available for images extracted from the opened PDF.'}</div>
+          <button class="secondary property-danger" id="deleteEditorObject" type="button">Delete image</button>`;
+        bindObjectPropertyInputs(object);
+        document.querySelector('#replaceEditorImageButton').addEventListener('click', () => { editorState.pendingUpload = { type: 'replace-image', object }; editorReplaceImage.click(); });
+        const photoshopButton = document.querySelector('#photoshopEditorButton');
+        if (!photoshopButton.disabled) photoshopButton.addEventListener('click', () => openImageInPhotoshop(object));
+      } else if (object && ['link','button'].includes(object.type)) {
+        propertyTitle.textContent = object.type === 'button' ? 'Action button' : 'Web link';
+        editorProperties.innerHTML = `
+          <label>Label<input data-object-field="label" value="${escapeEditorHtml(object.label || '')}"></label>
+          <label>Web address<input data-object-field="url" type="url" value="${escapeEditorHtml(object.url || '')}" placeholder="https://example.com"></label>
+          <label>Or go to page<input data-object-field="targetPage" type="number" min="1" max="${editorState.pageCount}" value="${object.targetPage || ''}" placeholder="Page number"></label>
+          <div class="capability-card">Drag and resize this object on the page. A target page takes priority over a web address.</div>`;
+        bindObjectPropertyInputs(object);
+      } else if (object && ['video','audio'].includes(object.type)) {
+        propertyTitle.textContent = object.type === 'video' ? 'Embedded video' : 'Embedded audio';
+        editorProperties.innerHTML = `<label>Label<input data-object-field="label" value="${escapeEditorHtml(object.label || '')}"></label><div class="capability-card ready">The media file is embedded as a PDF attachment with a clickable page control. Playback depends on the PDF viewer.</div>`;
+        bindObjectPropertyInputs(object);
+      } else {
+        renderModeProperties();
+      }
+      const deleteButton = document.querySelector('#deleteEditorObject');
+      if (deleteButton && object) deleteButton.addEventListener('click', () => { object.deleted = true; editorState.selectedId = null; renderCurrentEditorPage(); });
+    }
+
+    function renderModeProperties() {
+      const capability = editorState.capabilities;
+      if (editorState.mode === 'text') {
+        editorProperties.innerHTML = `<button class="secondary" id="addTextBlock" type="button">Add text box</button><div class="capability-card ready">Double-click existing text to fix typos directly. Native browser spellcheck underlines misspellings.</div>`;
+        document.querySelector('#addTextBlock').addEventListener('click', () => addEditorObject('text', { text: 'New text', fontFamily: 'Arial', pdfFont: 'helv', fontSize: 12, color: '#17212b', align: 'left' }));
+      } else if (editorState.mode === 'image') {
+        editorProperties.innerHTML = `<button class="secondary" id="addImageBlock" type="button">Add image</button><div class="capability-card">Select an existing image to move, resize, crop, rotate, replace, or send it to Photoshop.</div>`;
+        document.querySelector('#addImageBlock').addEventListener('click', () => { editorState.pendingUpload = { type: 'new-image' }; editorReplaceImage.click(); });
+      } else if (editorState.mode === 'ocr') {
+        editorProperties.innerHTML = `<button class="primary" id="runEditorOcr" type="button" ${capability.ocr ? '' : 'disabled'}>Recognize this page</button><div class="capability-card ${capability.ocr ? 'ready' : ''}">${capability.ocr ? 'Local OCR is ready. Detected text becomes editable and uses the closest document font.' : 'Local OCR is unavailable. Install rapidocr-onnxruntime to enable it.'}</div>`;
+        if (capability.ocr) document.querySelector('#runEditorOcr').addEventListener('click', runEditorOcr);
+      } else if (editorState.mode === 'pages') {
+        editorProperties.innerHTML = `<div class="capability-card">Use the page rail to insert blank pages or reorder them. Choose Crop, then drag a crop area on the current page. Split export produces one edited PDF per page.</div>`;
+      } else if (editorState.mode === 'link') {
+        editorProperties.innerHTML = `<button class="secondary" id="addWebLink" type="button">Add web link</button><button class="secondary" id="addActionButton" type="button">Add action button</button><div class="capability-card">Drag and resize the new control directly on the page, then set a URL or destination page.</div>`;
+        document.querySelector('#addWebLink').addEventListener('click', () => addEditorObject('link', { label: 'Open link', url: 'https://', targetPage: null }));
+        document.querySelector('#addActionButton').addEventListener('click', () => addEditorObject('button', { label: 'Continue', url: '', targetPage: 1 }));
+      } else {
+        editorProperties.innerHTML = `<button class="secondary" id="addVideoButton" type="button">Add video</button><button class="secondary" id="addAudioButton" type="button">Add audio</button><div class="capability-card">Media is embedded inside the PDF as a clickable attachment. Viewer support varies.</div>`;
+        document.querySelector('#addVideoButton').addEventListener('click', () => { editorState.pendingUpload = { type: 'media', kind: 'video' }; editorMediaInput.accept = 'video/*'; editorMediaInput.click(); });
+        document.querySelector('#addAudioButton').addEventListener('click', () => { editorState.pendingUpload = { type: 'media', kind: 'audio' }; editorMediaInput.accept = 'audio/*'; editorMediaInput.click(); });
+      }
+    }
+
+    async function uploadEditorAsset(file, kind) {
+      const data = new FormData();
+      data.append('file', file);
+      data.append('kind', kind);
+      const response = await fetch('/api/editor/asset', { method: 'POST', body: data });
+      const result = await readJsonResponse(response);
+      if (!response.ok) throw new Error(result.error || 'Could not upload the editor asset.');
+      return result;
+    }
+
+    editorReplaceImage.addEventListener('change', async () => {
+      const file = editorReplaceImage.files[0];
+      const pending = editorState.pendingUpload;
+      if (!file || !pending) return;
+      try {
+        const asset = await uploadEditorAsset(file, 'image');
+        if (pending.type === 'replace-image') {
+          Object.assign(pending.object, { assetId: asset.assetId, url: asset.url, changed: true });
+          renderCurrentEditorPage();
+          selectEditorObject(pending.object.id);
+        } else {
+          addEditorObject('image', { assetId: asset.assetId, url: asset.url, rotation: 0, crop: [0,0,0,0] });
+        }
+      } catch (error) { addJob('Image failed', error.message, null, true); }
+      editorReplaceImage.value = '';
+      editorState.pendingUpload = null;
+    });
+
+    editorMediaInput.addEventListener('change', async () => {
+      const file = editorMediaInput.files[0];
+      const pending = editorState.pendingUpload;
+      if (!file || !pending) return;
+      try {
+        const asset = await uploadEditorAsset(file, pending.kind);
+        addEditorObject(pending.kind, { assetId: asset.assetId, label: `${pending.kind === 'video' ? 'Play video' : 'Play audio'}: ${file.name}` });
+      } catch (error) { addJob('Media failed', error.message, null, true); }
+      editorMediaInput.value = '';
+      editorState.pendingUpload = null;
+    });
+
+    async function openImageInPhotoshop(object) {
+      try {
+        const response = await fetch('/api/editor/photoshop', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ documentId: editorState.documentId, page: object.page, xref: object.xref }) });
+        const result = await readJsonResponse(response);
+        if (!response.ok) throw new Error(result.error || 'Photoshop could not open the image.');
+        Object.assign(object, { assetId: result.assetId, url: result.url, changed: true });
+        addJob('Photoshop opened', result.message, null);
+      } catch (error) { addJob('Photoshop unavailable', error.message, null, true); }
+    }
+
+    async function runEditorOcr() {
+      const entry = currentPageEntry();
+      if (!entry?.source) return;
+      setEditorStatus('Recognizing text locally…');
+      try {
+        const response = await fetch('/api/editor/ocr', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ documentId: editorState.documentId, page: entry.source }) });
+        const result = await readJsonResponse(response);
+        if (!response.ok) throw new Error(result.error || 'OCR failed.');
+        const model = currentPageModel();
+        model.objects = model.objects.filter(object => !object.ocr);
+        result.blocks.forEach(block => model.objects.push({ ...block, sourceBbox: [...block.bbox], page: entry.source }));
+        renderCurrentEditorPage();
+        setEditorStatus(`${result.count} text region${result.count === 1 ? '' : 's'} recognized · matched to ${result.fontMatch}`);
+      } catch (error) { addJob('OCR failed', error.message, null, true); setEditorStatus(error.message); }
+    }
+
+    async function runEditorDocumentOcr(button) {
+      if (!editorState.capabilities.ocr) {
+        setEditorStatus('Local OCR is unavailable. Install rapidocr-onnxruntime first.');
+        return;
+      }
+      const originalLabel = button.textContent;
+      button.disabled = true;
+      try {
+        let total = 0;
+        for (let pageNumber = 1; pageNumber <= editorState.pageCount; pageNumber += 1) {
+          button.textContent = `OCR ${pageNumber}/${editorState.pageCount}`;
+          setEditorStatus(`Recognizing page ${pageNumber} of ${editorState.pageCount} locally…`);
+          if (!editorState.pageModels[pageNumber]) await loadEditorPage(pageNumber);
+          const response = await fetch('/api/editor/ocr', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ documentId: editorState.documentId, page: pageNumber })
+          });
+          const result = await readJsonResponse(response);
+          if (!response.ok) throw new Error(result.error || `OCR failed on page ${pageNumber}.`);
+          const model = editorState.pageModels[pageNumber];
+          model.objects = model.objects.filter(object => !object.ocr);
+          result.blocks.forEach(block => model.objects.push({ ...block, sourceBbox: [...block.bbox], page: pageNumber }));
+          total += result.count;
+        }
+        renderCurrentEditorPage();
+        setEditorStatus(`${total} editable text regions recognized across ${editorState.pageCount} pages.`);
+        addJob('Document OCR finished', `Recognized ${total} editable text regions locally.`, null);
+      } catch (error) {
+        addJob('Document OCR failed', error.message, null, true);
+        setEditorStatus(error.message);
+      } finally {
+        button.disabled = false;
+        button.textContent = originalLabel;
+      }
+    }
+
+    document.querySelector('#insertBlankPage').addEventListener('click', () => {
+      if (!editorState.documentId) return;
+      const model = currentPageModel() || { width: 612, height: 792 };
+      editorState.pageOrder.splice(editorState.currentIndex + 1, 0, { blank: true, id: `blank-${Date.now()}`, width: model.width, height: model.height });
+      editorState.currentIndex += 1;
+      renderEditorPageList();
+      renderCurrentEditorPage();
+    });
+    document.querySelector('#movePageUp').addEventListener('click', () => moveEditorPage(-1));
+    document.querySelector('#movePageDown').addEventListener('click', () => moveEditorPage(1));
+    function moveEditorPage(direction) {
+      const next = editorState.currentIndex + direction;
+      if (next < 0 || next >= editorState.pageOrder.length) return;
+      const [entry] = editorState.pageOrder.splice(editorState.currentIndex, 1);
+      editorState.pageOrder.splice(next, 0, entry);
+      editorState.currentIndex = next;
+      renderEditorPageList();
+    }
+
+    document.querySelector('#cropPageButton').addEventListener('click', () => {
+      if (!currentPageModel()) return;
+      editorState.pendingDraw = 'crop';
+      setEditorStatus('Drag a rectangle on the page to set the crop area.');
+    });
+
+    let drawStart = null;
+    editorObjectLayer.addEventListener('pointerdown', event => {
+      if (event.target !== editorObjectLayer || !editorState.pendingDraw) return;
+      const bounds = pageCanvas.getBoundingClientRect();
+      drawStart = { x: event.clientX - bounds.left, y: event.clientY - bounds.top, bounds };
+      editorDrawBox.style.display = 'block';
+      editorDrawBox.style.left = `${drawStart.x}px`;
+      editorDrawBox.style.top = `${drawStart.y}px`;
+      editorDrawBox.style.width = '0';
+      editorDrawBox.style.height = '0';
+    });
+    window.addEventListener('pointermove', event => {
+      if (!drawStart) return;
+      const x = Math.max(0, Math.min(drawStart.bounds.width, event.clientX - drawStart.bounds.left));
+      const y = Math.max(0, Math.min(drawStart.bounds.height, event.clientY - drawStart.bounds.top));
+      editorDrawBox.style.left = `${Math.min(drawStart.x, x)}px`;
+      editorDrawBox.style.top = `${Math.min(drawStart.y, y)}px`;
+      editorDrawBox.style.width = `${Math.abs(x - drawStart.x)}px`;
+      editorDrawBox.style.height = `${Math.abs(y - drawStart.y)}px`;
+    });
+    window.addEventListener('pointerup', event => {
+      if (!drawStart) return;
+      const model = currentPageModel();
+      const x = Math.max(0, Math.min(drawStart.bounds.width, event.clientX - drawStart.bounds.left));
+      const y = Math.max(0, Math.min(drawStart.bounds.height, event.clientY - drawStart.bounds.top));
+      const rect = [Math.min(drawStart.x, x) / drawStart.bounds.width * model.width, Math.min(drawStart.y, y) / drawStart.bounds.height * model.height, Math.max(drawStart.x, x) / drawStart.bounds.width * model.width, Math.max(drawStart.y, y) / drawStart.bounds.height * model.height];
+      if (rect[2] - rect[0] > 10 && rect[3] - rect[1] > 10 && editorState.pendingDraw === 'crop') currentPageEntry().crop = rect;
+      drawStart = null;
+      editorState.pendingDraw = null;
+      editorDrawBox.style.display = 'none';
+      setEditorStatus('Page crop saved for export.');
+    });
+
+    function editorExportPayload(split = false) {
+      const textEdits = [];
+      const imageEdits = [];
+      const interactions = [];
+      Object.values(editorState.pageModels).forEach(model => model.objects.forEach(object => {
+        if (object.type === 'text') textEdits.push({ ...object, text: object.deleted ? '' : object.text });
+        else if (object.type === 'image') imageEdits.push({ ...object });
+        else if (!object.existing || object.changed) interactions.push({ ...object, kind: object.type });
+      }));
+      return {
+        documentId: editorState.documentId,
+        pages: editorState.pageOrder,
+        textEdits,
+        imageEdits,
+        interactions,
+        layout: {
+          header: document.querySelector('#layoutHeader').value,
+          footer: document.querySelector('#layoutFooter').value,
+          watermark: document.querySelector('#layoutWatermark').value,
+          pageNumbers: document.querySelector('#layoutPageNumbers').checked
+        },
+        split
+      };
+    }
+
+    async function exportEditorDocument(split = false) {
+      if (!editorState.documentId) return;
+      const button = split ? editorSplitButton : editorExportButton;
+      const label = button.textContent;
+      button.disabled = true;
+      button.textContent = 'Exporting…';
+      setEditorStatus('Reflowing text and building the edited PDF…');
+      try {
+        const response = await fetch('/api/editor/export', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(editorExportPayload(split)) });
+        const result = await readJsonResponse(response);
+        if (!response.ok) throw new Error(result.error || 'The edited PDF could not be exported.');
+        addJob('Editor export finished', result.message, result.download_url);
+        setActiveGeneratedFile(result.download_url);
+        celebrateSuccess();
+        setEditorStatus('Export complete');
+      } catch (error) { addJob('Export failed', error.message, null, true); setEditorStatus(error.message); }
+      finally { button.disabled = false; button.textContent = label; }
+    }
+    editorExportButton.addEventListener('click', () => exportEditorDocument(false));
+    editorSplitButton.addEventListener('click', () => exportEditorDocument(true));
+
+    async function loadHealth() {
+      try {
+        const response = await fetch('/api/health');
+        const data = await readJsonResponse(response);
+        if (!response.ok) throw new Error(data.error || 'Backend health check failed.');
+        health.innerHTML = '';
+        Object.entries(data.capabilities).forEach(([name, available]) => {
+          const pill = document.createElement('span');
+          pill.className = `pill ${available ? 'ok' : 'miss'}`;
+          pill.textContent = `${name}: ${available ? 'ready' : 'missing'}`;
+          health.appendChild(pill);
+        });
+        statusBox.textContent = data.note;
+      } catch (error) {
+        statusBox.textContent = error.message || 'Start the Python backend to enable conversion and PDF tools.';
+      }
+    }
+    loadHealth();
+  </script>
+</body>
+</html>

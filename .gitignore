@@ -1,0 +1,26 @@
+# Generated documents and uploaded user files
+workspace/
+tmp/
+output/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local logs and environment files
+*.log
+.env
+.env.*
+
+# JavaScript packaging
+node_modules/
+dist/
+release/
+
+# IDE and OS metadata
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

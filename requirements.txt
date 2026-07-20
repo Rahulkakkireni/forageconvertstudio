@@ -1,0 +1,11 @@
+Flask==3.0.3
+pypdf==4.3.1
+reportlab==4.2.2
+pdf2docx==0.5.8
+pymupdf==1.24.9
+python-pptx==0.6.23
+pandas==2.2.2
+openpyxl==3.1.5
+nbconvert==7.16.4
+Pillow==10.4.0
+rapidocr-onnxruntime==1.4.4
