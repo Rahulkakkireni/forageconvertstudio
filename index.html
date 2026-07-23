@@ -4,80 +4,117 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>ForgeConvert Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: light;
-      --ink: #1d1d1f;
-      --muted: #6e6e73;
-      --line: #d2d2d7;
-      --paper: #f5f5f7;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --paper: #f8fafc;
       --panel: #ffffff;
-      --red: #ff3b30;
-      --green: #34c759;
-      --blue: #0071e3;
-      --blue-press: #0077ed;
-      --cyan: #5ac8fa;
-      --violet: #af52de;
-      --md-primary: #006c4d;
+      --red: #ef4444;
+      --green: #10b981;
+      --blue: #2563eb;
+      --blue-press: #1d4ed8;
+      --cyan: #06b6d4;
+      --violet: #8b5cf6;
+      --md-primary: #059669;
       --md-on-primary: #ffffff;
-      --md-primary-container: #89f8c7;
-      --md-on-primary-container: #002115;
-      --md-secondary-container: #d8e7df;
-      --md-tertiary-container: #c9e6ff;
-      --md-surface: #fbfdf8;
-      --md-surface-container-low: #f2f5ef;
-      --md-surface-container: #ecefe9;
-      --md-surface-container-high: #e6e9e3;
-      --md-outline: #727970;
-      --md-state: rgba(0, 108, 77, .12);
-      --shadow: 0 18px 55px rgba(0, 0, 0, .08);
-      --soft-shadow: 0 8px 28px rgba(0, 0, 0, .06);
-      --material-1: 0 1px 2px rgba(0, 0, 0, .12), 0 1px 3px rgba(0, 0, 0, .08);
-      --material-2: 0 4px 10px rgba(0, 0, 0, .12), 0 2px 5px rgba(0, 0, 0, .08);
-      --material-3: 0 12px 28px rgba(0, 0, 0, .16), 0 4px 9px rgba(0, 0, 0, .08);
+      --md-primary-container: #d1fae5;
+      --md-on-primary-container: #064e3b;
+      --md-secondary-container: #e2e8f0;
+      --md-tertiary-container: #e0f2fe;
+      --md-surface: #f8fafc;
+      --md-surface-container-low: #f1f5f9;
+      --md-surface-container: #e2e8f0;
+      --md-surface-container-high: #cbd5e1;
+      --md-outline: #94a3b8;
+      --md-state: rgba(16, 185, 129, .12);
+      --glass-bg: rgba(255, 255, 255, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.65);
+      --shadow: 0 20px 45px -10px rgba(15, 23, 42, 0.08);
+      --soft-shadow: 0 10px 30px -5px rgba(15, 23, 42, 0.05);
+      --material-1: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --material-2: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+      --material-3: 0 25px 50px -12px rgba(15, 23, 42, 0.18);
     }
 
     body[data-theme="ocean"] {
-      --md-primary: #006a6a;
-      --md-primary-container: #74f7f7;
-      --md-on-primary-container: #002020;
-      --md-secondary-container: #cce8e7;
-      --md-tertiary-container: #d2e4ff;
-      --md-state: rgba(0, 106, 106, .12);
-      --blue: #006a6a;
-      --blue-press: #007f7f;
+      --md-primary: #0284c7;
+      --md-primary-container: #e0f2fe;
+      --md-on-primary-container: #075985;
+      --md-secondary-container: #e2e8f0;
+      --md-tertiary-container: #e0e7ff;
+      --md-state: rgba(2, 132, 199, .12);
+      --blue: #0284c7;
+      --blue-press: #0369a1;
     }
 
     body[data-theme="violet"] {
-      --md-primary: #7251a5;
-      --md-primary-container: #ebddff;
-      --md-on-primary-container: #260059;
-      --md-secondary-container: #e9ddf7;
-      --md-tertiary-container: #ffd8e6;
-      --md-state: rgba(114, 81, 165, .12);
-      --blue: #7251a5;
-      --blue-press: #815eb7;
+      --md-primary: #7c3aed;
+      --md-primary-container: #ede9fe;
+      --md-on-primary-container: #5b21b6;
+      --md-secondary-container: #f1f5f9;
+      --md-tertiary-container: #fae8ff;
+      --md-state: rgba(124, 58, 237, .12);
+      --blue: #7c3aed;
+      --blue-press: #6d28d9;
     }
 
     body[data-theme="sunset"] {
-      --md-primary: #9a4520;
-      --md-primary-container: #ffdbcc;
-      --md-on-primary-container: #351000;
-      --md-secondary-container: #ffdccf;
-      --md-tertiary-container: #f1e1a6;
-      --md-state: rgba(154, 69, 32, .12);
-      --blue: #9a4520;
-      --blue-press: #ad5128;
+      --md-primary: #ea580c;
+      --md-primary-container: #ffedd5;
+      --md-on-primary-container: #9a3412;
+      --md-secondary-container: #fef3c7;
+      --md-tertiary-container: #ffe4e6;
+      --md-state: rgba(234, 88, 12, .12);
+      --blue: #ea580c;
+      --blue-press: #c2410c;
+    }
+
+    body[data-theme="cyber"] {
+      --ink: #f8fafc;
+      --muted: #94a3b8;
+      --line: rgba(255, 255, 255, 0.12);
+      --paper: #090d16;
+      --panel: #0f172a;
+      --red: #f43f5e;
+      --green: #10b981;
+      --blue: #38bdf8;
+      --blue-press: #0284c7;
+      --cyan: #22d3ee;
+      --violet: #a855f7;
+      --md-primary: #38bdf8;
+      --md-on-primary: #0f172a;
+      --md-primary-container: #1e293b;
+      --md-on-primary-container: #38bdf8;
+      --md-secondary-container: #1e293b;
+      --md-tertiary-container: #334155;
+      --md-surface: #090d16;
+      --md-surface-container-low: #0f172a;
+      --md-surface-container: #1e293b;
+      --md-surface-container-high: #334155;
+      --md-outline: #64748b;
+      --md-state: rgba(56, 189, 248, 0.18);
+      --glass-bg: rgba(15, 23, 42, 0.85);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
     }
 
     * { box-sizing: border-box; }
     body {
       margin: 0;
       min-height: 100vh;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", sans-serif;
+      font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       color: var(--ink);
       background:
-        linear-gradient(180deg, var(--md-surface), var(--paper) 42%, var(--md-surface-container-low));
+        radial-gradient(ellipse at 15% 0%, color-mix(in srgb, var(--md-primary-container) 45%, transparent) 0%, transparent 60%),
+        radial-gradient(ellipse at 85% 100%, color-mix(in srgb, var(--md-tertiary-container) 45%, transparent) 0%, transparent 60%),
+        linear-gradient(180deg, var(--md-surface) 0%, var(--paper) 50%, var(--md-surface-container-low) 100%);
+      background-attachment: fixed;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -853,42 +890,46 @@
       line-height: 1.45;
     }
 
-    .acrobat-editor { min-height: 720px; background: #f3f4f7; color: #25262a; border: 1px solid rgba(31,35,48,.16); border-radius: 20px; overflow: hidden; box-shadow: 0 28px 70px rgba(31,35,48,.16); }
+    .acrobat-editor { min-height: 740px; background: #ffffff; color: #1e293b; border: 1px solid rgba(226, 232, 240, 0.8); border-radius: 28px; overflow: hidden; box-shadow: var(--shadow); transition: box-shadow 0.25s ease; }
     body.editor-focus-active { overflow: hidden; }
     .acrobat-editor.editor-focus-mode { position: fixed; inset: 0; z-index: 10000; width: 100vw; height: 100vh; height: 100dvh; min-height: 0; display: flex; flex-direction: column; border: 0; border-radius: 0; box-shadow: none; }
     .editor-focus-mode .acrobat-topbar, .editor-focus-mode .acrobat-tools, .editor-focus-mode .editor-tool-menu { flex: 0 0 auto; }
     .editor-focus-mode .acrobat-body { flex: 1 1 auto; min-height: 0; }
     .editor-focus-mode .page-rail, .editor-focus-mode .property-panel, .editor-focus-mode .document-stage { min-height: 0; overflow-y: auto; }
     .editor-focus-mode .page-list { max-height: calc(100vh - 230px); max-height: calc(100dvh - 230px); }
-    .editor-focus-mode .page-canvas-shell { width: min(100%,920px); }
-    .focus-exit-button { padding: 9px 11px; border: 1px solid #d5d7de; border-radius: 9px; background: #2e3036; color: #fff; font-weight: 750; cursor: pointer; white-space: nowrap; }
-    .focus-exit-button kbd { margin-left: 5px; padding: 2px 5px; border: 1px solid rgba(255,255,255,.35); border-radius: 4px; color: #fff; background: rgba(255,255,255,.1); font: inherit; font-size: .68rem; }
-    .acrobat-topbar { min-height: 70px; padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; gap: 16px; background: #fff; border-bottom: 1px solid #dedfe4; }
-    .document-identity, .document-actions, .acrobat-tools, .rail-title, .rail-actions { display: flex; align-items: center; gap: 10px; }
+    .editor-focus-mode .page-canvas-shell { width: min(100%,960px); }
+    .focus-exit-button { padding: 9px 14px; border: 1px solid rgba(255,255,255,0.18); border-radius: 999px; background: #0f172a; color: #fff; font-weight: 700; cursor: pointer; white-space: nowrap; transition: transform 0.15s ease; }
+    .focus-exit-button:hover { transform: scale(1.02); }
+    .focus-exit-button kbd { margin-left: 6px; padding: 2px 6px; border: 1px solid rgba(255,255,255,.3); border-radius: 6px; color: #fff; background: rgba(255,255,255,.15); font: inherit; font-size: .7rem; }
+    .acrobat-topbar { min-height: 72px; padding: 14px 22px; display: flex; align-items: center; justify-content: space-between; gap: 18px; background: rgba(255,255,255,0.92); backdrop-filter: blur(16px); border-bottom: 1px solid #e2e8f0; }
+    .document-identity, .document-actions, .acrobat-tools, .rail-title, .rail-actions { display: flex; align-items: center; gap: 12px; }
     .document-identity > div:nth-child(2) { display: grid; gap: 2px; }
-    .document-identity span { color: #6c6e76; font-size: .78rem; }
-    .acrobat-mark { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 11px; background: #e9312b; color: white; font: 800 1.15rem/1 Georgia,serif; box-shadow: 0 7px 18px rgba(233,49,43,.24); }
-    .acrobat-tools { padding: 9px 16px; background: #fff; border-bottom: 1px solid #dedfe4; overflow-x: auto; }
-    .acrobat-tool { min-width: 98px; padding: 8px 12px; display: flex; align-items: center; gap: 8px; border: 0; border-radius: 9px; color: #3e4047; background: transparent; font-weight: 700; cursor: pointer; }
-    .acrobat-tool span { min-width: 25px; height: 25px; padding: 0 4px; display: grid; place-items: center; border-radius: 7px; background: #f0f1f4; font-size: .72rem; }
-    .acrobat-tool.active { color: #c51d18; background: #fff0ef; }
-    .acrobat-tool.active span { color: white; background: #e9312b; }
-    .tool-menu-toggle { margin-left: auto; padding: 8px 11px; border: 1px solid #d8dae0; border-radius: 8px; color: #595b63; background: #fff; font-size: .76rem; font-weight: 750; cursor: pointer; white-space: nowrap; }
-    .editor-tool-menu { padding: 14px 16px 16px; display: grid; grid-template-columns: repeat(auto-fit,minmax(190px,1fr)); gap: 10px; background: #f8f8fa; border-bottom: 1px solid #d9dbe1; }
+    .document-identity span { color: #64748b; font-size: .8rem; font-weight: 500; }
+    .acrobat-mark { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 14px; background: linear-gradient(135deg, #ef4444, #dc2626); color: white; font: 800 1.25rem/1 'Plus Jakarta Sans', sans-serif; box-shadow: 0 8px 20px rgba(239,68,68,0.28); }
+    .acrobat-tools { padding: 10px 20px; background: #f8fafc; border-bottom: 1px solid #e2e8f0; overflow-x: auto; gap: 8px; }
+    .acrobat-tool { min-width: 105px; padding: 9px 14px; display: flex; align-items: center; gap: 8px; border: 1px solid transparent; border-radius: 12px; color: #475569; background: transparent; font-weight: 700; font-size: 0.85rem; cursor: pointer; transition: all 0.18s ease; }
+    .acrobat-tool span { min-width: 26px; height: 26px; padding: 0 5px; display: grid; place-items: center; border-radius: 8px; background: #e2e8f0; font-size: .75rem; transition: all 0.18s ease; }
+    .acrobat-tool:hover { background: #f1f5f9; color: #0f172a; }
+    .acrobat-tool.active { color: #dc2626; background: #fef2f2; border-color: #fecaca; }
+    .acrobat-tool.active span { color: white; background: #ef4444; }
+    .tool-menu-toggle { margin-left: auto; padding: 9px 15px; border: 1px solid #cbd5e1; border-radius: 10px; color: #475569; background: #fff; font-size: .8rem; font-weight: 700; cursor: pointer; white-space: nowrap; transition: all 0.18s ease; }
+    .tool-menu-toggle:hover { background: #f8fafc; border-color: #94a3b8; }
+    .editor-tool-menu { padding: 16px 20px 20px; display: grid; grid-template-columns: repeat(auto-fit,minmax(200px,1fr)); gap: 12px; background: #f8fafc; border-bottom: 1px solid #e2e8f0; }
     .editor-tool-menu.collapsed { display: none; }
-    .tool-menu-group { min-width: 0; padding: 12px; border: 1px solid #dedfe4; border-radius: 12px; background: #fff; box-shadow: 0 3px 10px rgba(35,37,44,.045); }
-    .tool-menu-heading { min-height: 38px; display: flex; align-items: center; gap: 9px; margin-bottom: 10px; }
-    .tool-menu-heading > div { min-width: 0; display: grid; gap: 1px; }
-    .tool-menu-heading strong { color: #303138; font-size: .82rem; }
-    .tool-menu-heading small { color: #7a7c84; font-size: .68rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .menu-icon { min-width: 30px; height: 30px; padding: 0 4px; display: grid; place-items: center; border-radius: 8px; color: white; background: #e9312b; font-weight: 850; font-size: .7rem; }
-    .image-icon { background: #2768c7; }
-    .ocr-icon { background: #6750a4; }
-    .page-icon { background: #2d7551; }
-    .link-icon { background: #a84616; }
-    .tool-menu-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-    .tool-menu-actions button { min-height: 34px; padding: 6px 7px; border: 1px solid #e0e1e6; border-radius: 7px; background: #f8f9fb; color: #4b4d55; font-size: .69rem; line-height: 1.15; text-align: left; cursor: pointer; }
-    .tool-menu-actions button:hover { border-color: #e9312b; color: #b31f1a; background: #fff3f2; }
+    .tool-menu-group { min-width: 0; padding: 14px; border: 1px solid #e2e8f0; border-radius: 16px; background: #fff; box-shadow: var(--material-1); transition: transform 0.15s ease, box-shadow 0.15s ease; }
+    .tool-menu-group:hover { transform: translateY(-1px); box-shadow: var(--material-2); }
+    .tool-menu-heading { min-height: 40px; display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .tool-menu-heading > div { min-width: 0; display: grid; gap: 2px; }
+    .tool-menu-heading strong { color: #0f172a; font-size: .88rem; font-weight: 700; }
+    .tool-menu-heading small { color: #64748b; font-size: .72rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .menu-icon { min-width: 32px; height: 32px; padding: 0 4px; display: grid; place-items: center; border-radius: 10px; color: white; background: #ef4444; font-weight: 850; font-size: .75rem; box-shadow: 0 4px 10px rgba(239,68,68,0.22); }
+    .image-icon { background: #2563eb; box-shadow: 0 4px 10px rgba(37,99,235,0.22); }
+    .ocr-icon { background: #8b5cf6; box-shadow: 0 4px 10px rgba(139,92,246,0.22); }
+    .page-icon { background: #10b981; box-shadow: 0 4px 10px rgba(16,185,129,0.22); }
+    .link-icon { background: #f97316; box-shadow: 0 4px 10px rgba(249,115,22,0.22); }
+    .tool-menu-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .tool-menu-actions button { min-height: 36px; padding: 7px 10px; border: 1px solid #e2e8f0; border-radius: 9px; background: #f8fafc; color: #334155; font-size: .75rem; font-weight: 600; line-height: 1.2; text-align: left; cursor: pointer; transition: all 0.15s ease; }
+    .tool-menu-actions button:hover { border-color: #fca5a5; color: #dc2626; background: #fef2f2; }
     .acrobat-body { min-height: 640px; display: grid; grid-template-columns: 150px minmax(380px,1fr) 275px; }
     .page-rail, .property-panel { background: #fff; }
     .page-rail { border-right: 1px solid #dedfe4; padding: 14px 10px; }
@@ -1025,10 +1066,11 @@
       <div class="theme-dock">
         <span>Material You color</span>
         <div class="theme-row">
-          <button class="theme-dot active" type="button" data-theme="sage" style="--dot: linear-gradient(145deg, #006c4d, #89f8c7)" aria-label="Sage theme"></button>
-          <button class="theme-dot" type="button" data-theme="ocean" style="--dot: linear-gradient(145deg, #006a6a, #74f7f7)" aria-label="Ocean theme"></button>
-          <button class="theme-dot" type="button" data-theme="violet" style="--dot: linear-gradient(145deg, #7251a5, #ebddff)" aria-label="Violet theme"></button>
-          <button class="theme-dot" type="button" data-theme="sunset" style="--dot: linear-gradient(145deg, #9a4520, #ffdbcc)" aria-label="Sunset theme"></button>
+          <button class="theme-dot active" type="button" data-theme="sage" style="--dot: linear-gradient(145deg, #059669, #a7f3d0)" aria-label="Sage theme"></button>
+          <button class="theme-dot" type="button" data-theme="ocean" style="--dot: linear-gradient(145deg, #0284c7, #7dd3fc)" aria-label="Ocean theme"></button>
+          <button class="theme-dot" type="button" data-theme="violet" style="--dot: linear-gradient(145deg, #7c3aed, #c084fc)" aria-label="Violet theme"></button>
+          <button class="theme-dot" type="button" data-theme="sunset" style="--dot: linear-gradient(145deg, #ea580c, #fdba74)" aria-label="Sunset theme"></button>
+          <button class="theme-dot" type="button" data-theme="cyber" style="--dot: linear-gradient(145deg, #090d16, #38bdf8)" aria-label="Cyber theme"></button>
         </div>
       </div>
       <div class="clock-card" aria-live="polite">
