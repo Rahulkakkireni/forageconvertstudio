@@ -40,3 +40,7 @@ Local OCR is provided by `rapidocr-onnxruntime` from `requirements.txt`; no clou
 ## Notes
 
 PDF text is reconstructed from positioned text blocks. Reflow is constrained to each resized block rather than rebuilding an entire document like a word processor. OCR font matching uses the closest font already present in the document and falls back to Arial when a scan has no embedded font information. Embedded media playback depends on the PDF viewer; unsupported viewers still expose the original media as an attachment.
+
+##App
+<img width="631" height="311" alt="image" src="https://github.com/user-attachments/assets/3481e6c5-f566-4a62-9485-473174aefcc5" />
+
